@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@LinceMacheteador - Perfil de Usuario | Posteamelo.com</title>
+    <meta name="description" content="Perfil archivado de LinceMacheteador en Taringa. 342 posts, 125.4k puntos, miembro desde 2008. Todos sus aportes preservados.">
+    <meta name="keywords" content="LinceMacheteador, taringa, usuario, perfil, posts, puntos">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="@LinceMacheteador - Perfil en Posteamelo">
+    <meta property="og:description" content="342 posts archivados, 125.4k puntos totales. Miembro legendario de Taringa desde 2008.">
+    <meta property="og:image" content="https://posteamelo.com/images/users/lincemacheteador.jpg">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2196F3;
+            --primary-dark: #1976D2;
+            --secondary: #FF5722;
+            --accent: #4CAF50;
+            --background: #0f0f0f;
+            --surface: #1a1a1a;
+            --surface-light: #252525;
+            --surface-lighter: #2f2f2f;
+            --text: #e0e0e0;
+            --text-dim: #999;
+            --border: #333;
+            --success: #4CAF50;
+            --warning: #FFC107;
+            --danger: #f44336;
+            --info: #00BCD4;
+            --gold: #FFD700;
+            --silver: #C0C0C0;
+            --bronze: #CD7F32;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(33, 150, 243, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255, 87, 34, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            animation: drift 20s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-20px, -20px) scale(1.1); }
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--surface) 0%, var(--surface-light) 100%);
+            border-bottom: 2px solid var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 20px rgba(33, 150, 243, 0.5);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Profile Header */
+        .profile-header {
+            background: linear-gradient(135deg, var(--surface) 0%, var(--surface-light) 100%);
+            border-bottom: 3px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%232196F3" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .profile-header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-top {
+            display: flex;
+            gap: 3rem;
+            align-items: start;
+            margin-bottom: 2rem;
+        }
+
+        .profile-avatar-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            animation: avatarGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes avatarGlow {
+            0%, 100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+            50% { box-shadow: 0 10px 40px rgba(33, 150, 243, 0.6); }
+        }
+
+        .user-rank {
+            background: linear-gradient(135deg, var(--gold), #FFA000);
+            color: black;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.4);
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-username {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .verified-badge {
+            background: var(--info);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .profile-tagline {
+            color: var(--text);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .profile-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-dim);
+        }
+
+        .meta-item strong {
+            color: var(--text);
+        }
+
+        .profile-bio {
+            background: var(--surface-lighter);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 3px solid var(--primary);
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .follow-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .follow-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(33, 150, 243, 0.4);
+        }
+
+        .message-btn {
+            background: var(--surface-lighter);
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+
+        .message-btn:hover {
+            border-color: var(--primary);
+            background: var(--surface-light);
+        }
+
+        .share-btn {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 87, 34, 0.4);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: -1rem;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 1rem;
+            background: var(--surface-light);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            background: var(--surface-lighter);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 2rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Achievements Section */
+        .achievements-card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.8rem;
+        }
+
+        .achievement {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .achievement.gold {
+            background: linear-gradient(135deg, var(--gold), #FFA000);
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.4);
+        }
+
+        .achievement.silver {
+            background: linear-gradient(135deg, var(--silver), #808080);
+            box-shadow: 0 4px 10px rgba(192, 192, 192, 0.4);
+        }
+
+        .achievement.bronze {
+            background: linear-gradient(135deg, var(--bronze), #8B4513);
+            box-shadow: 0 4px 10px rgba(205, 127, 50, 0.4);
+        }
+
+        .achievement.locked {
+            background: var(--surface-light);
+            opacity: 0.5;
+        }
+
+        .achievement:hover:not(.locked) {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .achievement-tooltip {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--surface-lighter);
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .achievement:hover .achievement-tooltip {
+            opacity: 1;
+        }
+
+        /* Social Links */
+        .social-card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .social-link {
+            background: var(--surface-light);
+            color: var(--text);
+            padding: 0.6rem 1rem;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Activity Timeline */
+        .activity-card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 2px solid var(--surface);
+        }
+
+        .timeline-date {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-content {
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Content Tabs */
+        .content-tabs {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            border: 1px solid var(--border);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: var(--surface-light);
+            color: var(--text);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tab-btn:hover {
+            background: var(--surface-lighter);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab-count {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.2rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+        }
+
+        /* Posts Grid */
+        .posts-section {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .post-card {
+            background: var(--surface-light);
+            border-radius: 8px;
+            padding: 1.2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid var(--border);
+        }
+
+        .post-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(33, 150, 243, 0.2);
+            border-color: var(--primary);
+        }
+
+        .post-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.8rem;
+        }
+
+        .post-type-badge {
+            background: var(--primary);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .post-date {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        .post-title {
+            color: var(--text);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .post-stats {
+            display: flex;
+            gap: 1rem;
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Activity Chart */
+        .activity-chart {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 200px;
+            margin-top: 1rem;
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            height: 100%;
+            gap: 0.5rem;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: linear-gradient(to top, var(--primary), var(--primary-dark));
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            min-height: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .chart-bar:hover {
+            opacity: 0.8;
+            transform: scaleY(1.05);
+        }
+
+        .chart-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            color: var(--text-dim);
+            font-size: 0.75rem;
+        }
+
+        /* Following/Followers */
+        .connections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .user-card {
+            background: var(--surface-light);
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .user-card:hover {
+            background: var(--surface-lighter);
+            transform: translateX(5px);
+        }
+
+        .user-card-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .user-card-info {
+            flex: 1;
+        }
+
+        .user-card-name {
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .user-card-stats {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        /* Comments Section */
+        .comments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .comment-item {
+            background: var(--surface-light);
+            border-radius: 8px;
+            padding: 1rem;
+            border-left: 3px solid var(--primary);
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .comment-post {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .comment-date {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        .comment-text {
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        /* Load More */
+        .load-more {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .load-more-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .load-more-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(33, 150, 243, 0.4);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-dim);
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 1rem;
+            }
+            
+            .profile-top {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .posts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-username {
+                font-size: 1.8rem;
+            }
+            
+            .content-tabs {
+                flex-wrap: wrap;
+            }
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--surface);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            color: var(--text);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header role="banner">
+        <nav class="header-content" aria-label="Navegación principal">
+            <a href="/" class="logo" aria-label="Posteamelo - Página principal">
+                <div class="logo-icon" aria-hidden="true">P!</div>
+                <span>Posteamelo</span>
+            </a>
+        </nav>
+    </header>
+
+    <!-- Profile Header -->
+    <div class="profile-header">
+        <div class="profile-header-content">
+            <div class="profile-top">
+                <div class="profile-avatar-section">
+                    <div class="profile-avatar">LM</div>
+                    <div class="user-rank">🏆 Usuario Legendario</div>
+                </div>
+                
+                <div class="profile-info">
+                    <h1 class="profile-username">
+                        @LinceMacheteador
+                        <span class="verified-badge" title="Usuario Verificado">✓</span>
+                    </h1>
+                    <p class="profile-tagline">"La inteligencia colectiva nos hace más fuertes"</p>
+                    
+                    <div class="profile-meta">
+                        <div class="meta-item">
+                            <span>📅</span>
+                            <span>Miembro desde <strong>Marzo 2008</strong></span>
+                        </div>
+                        <div class="meta-item">
+                            <span>📍</span>
+                            <span>Buenos Aires, Argentina</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>🎂</span>
+                            <span>Edad: <strong>32 años</strong></span>
+                        </div>
+                        <div class="meta-item">
+                            <span>👁️</span>
+                            <span>Última actividad: <strong>15 Mar 2020</strong></span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-bio">
+                        <p>Taringuero desde los inicios. Amante del software libre, Linux y la tecnología. 
+                        Creador de megaposts y tutoriales. Siempre compartiendo conocimiento con la comunidad. 
+                        "Denunciado maquinola" pero con amor. 🐧</p>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button class="action-btn follow-btn" onclick="toggleFollow()">
+                            ➕ Seguir Usuario
+                        </button>
+                        <button class="action-btn message-btn" onclick="sendMessage()">
+                            💬 Enviar Mensaje
+                        </button>
+                        <button class="action-btn share-btn" onclick="shareProfile()">
+                            🔗 Compartir Perfil
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat-card">
+                    <span class="stat-value">342</span>
+                    <span class="stat-label">Posts</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">125.4k</span>
+                    <span class="stat-label">Puntos</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">8.7k</span>
+                    <span class="stat-label">Comentarios</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">1,234</span>
+                    <span class="stat-label">Seguidores</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">456</span>
+                    <span class="stat-label">Siguiendo</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">89</span>
+                    <span class="stat-label">Medallas</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">4.2M</span>
+                    <span class="stat-label">Vistas Totales</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">#127</span>
+                    <span class="stat-label">Ranking Global</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <!-- Achievements -->
+            <div class="achievements-card">
+                <h3 class="section-title">🏆 Logros y Medallas</h3>
+                <div class="achievements-grid">
+                    <div class="achievement gold" title="Top User 2018">
+                        <span>👑</span>
+                        <span class="achievement-tooltip">Top User 2018</span>
+                    </div>
+                    <div class="achievement gold" title="Megaposter">
+                        <span>📚</span>
+                        <span class="achievement-tooltip">Megaposter</span>
+                    </div>
+                    <div class="achievement silver" title="10k Puntos">
+                        <span>⭐</span>
+                        <span class="achievement-tooltip">10k Puntos</span>
+                    </div>
+                    <div class="achievement silver" title="Linux Master">
+                        <span>🐧</span>
+                        <span class="achievement-tooltip">Linux Master</span>
+                    </div>
+                    <div class="achievement bronze" title="Helper">
+                        <span>🤝</span>
+                        <span class="achievement-tooltip">Helper</span>
+                    </div>
+                    <div class="achievement bronze" title="Veterano">
+                        <span>⚔️</span>
+                        <span class="achievement-tooltip">Veterano</span>
+                    </div>
+                    <div class="achievement gold" title="Elite">
+                        <span>💎</span>
+                        <span class="achievement-tooltip">Elite</span>
+                    </div>
+                    <div class="achievement silver" title="Popular">
+                        <span>🔥</span>
+                        <span class="achievement-tooltip">Popular</span>
+                    </div>
+                    <div class="achievement locked" title="Bloqueado">
+                        <span>🔒</span>
+                        <span class="achievement-tooltip">???</span>
+                    </div>
+                    <div class="achievement locked" title="Bloqueado">
+                        <span>🔒</span>
+                        <span class="achievement-tooltip">???</span>
+                    </div>
+                    <div class="achievement locked" title="Bloqueado">
+                        <span>🔒</span>
+                        <span class="achievement-tooltip">???</span>
+                    </div>
+                    <div class="achievement locked" title="Bloqueado">
+                        <span>🔒</span>
+                        <span class="achievement-tooltip">???</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="social-card">
+                <h3 class="section-title">🌐 Enlaces Sociales</h3>
+                <div class="social-links">
+                    <a href="#" class="social-link">
+                        <span>🐦</span> Twitter
+                    </a>
+                    <a href="#" class="social-link">
+                        <span>📧</span> Email
+                    </a>
+                    <a href="#" class="social-link">
+                        <span>💻</span> GitHub
+                    </a>
+                    <a href="#" class="social-link">
+                        <span>🌐</span> Website
+                    </a>
+                    <a href="#" class="social-link">
+                        <span>📺</span> YouTube
+                    </a>
+                </div>
+            </div>
+
+            <!-- Recent Activity Timeline -->
+            <div class="activity-card">
+                <h3 class="section-title">📊 Actividad Reciente</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">15 Mar 2020</div>
+                        <div class="timeline-content">Publicó: "La Historia Completa de Taringa!"</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">10 Mar 2020</div>
+                        <div class="timeline-content">Comentó en: "Tutorial Ubuntu 20.04"</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">5 Mar 2020</div>
+                        <div class="timeline-content">Alcanzó 125k puntos totales</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">28 Feb 2020</div>
+                        <div class="timeline-content">Ganó medalla "Megaposter"</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">20 Feb 2020</div>
+                        <div class="timeline-content">1000 seguidores alcanzados</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Content Tabs -->
+            <nav class="content-tabs">
+                <button class="tab-btn active" onclick="showTab('posts')">
+                    📝 Posts <span class="tab-count">342</span>
+                </button>
+                <button class="tab-btn" onclick="showTab('comments')">
+                    💬 Comentarios <span class="tab-count">8.7k</span>
+                </button>
+                <button class="tab-btn" onclick="showTab('favorites')">
+                    ⭐ Favoritos <span class="tab-count">1.2k</span>
+                </button>
+                <button class="tab-btn" onclick="showTab('following')">
+                    👥 Siguiendo <span class="tab-count">456</span>
+                </button>
+                <button class="tab-btn" onclick="showTab('followers')">
+                    👤 Seguidores <span class="tab-count">1.2k</span>
+                </button>
+                <button class="tab-btn" onclick="showTab('activity')">
+                    📈 Actividad
+                </button>
+            </nav>
+
+            <!-- Posts Section (Default) -->
+            <section class="posts-section" id="posts-tab">
+                <div class="posts-grid">
+                    <article class="post-card" onclick="openPost()">
+                        <div class="post-card-header">
+                            <span class="post-type-badge">MEGAPOST</span>
+                            <span class="post-date">15 Mar 2020</span>
+                        </div>
+                        <h3 class="post-title">[MEGAPOST] La Historia Completa de Taringa! 2004-2020</h3>
+                        <div class="post-stats">
+                            <span>⭐ 12.5k</span>
+                            <span>💬 847</span>
+                            <span>👁️ 45.8k</span>
+                        </div>
+                    </article>
+
+                    <article class="post-card" onclick="openPost()">
+                        <div class="post-card-header">
+                            <span class="post-type-badge">TUTORIAL</span>
+                            <span class="post-date">5 Mar 2020</span>
+                        </div>
+                        <h3 class="post-title">Guía Definitiva: Instalar Arch Linux desde Cero [2020]</h3>
+                        <div class="post-stats">
+                            <span>⭐ 8.3k</span>
+                            <span>💬 523</span>
+                            <span>👁️ 32.1k</span>
+                        </div>
+                    </article>
+
+                    <article class="post-card" onclick="openPost()">
+                        <div class="post-card-header">
+                            <span class="post-type-badge">GUÍA</span>
+                            <span class="post-date">28 Feb 2020</span>
+                        </div>
+                        <h3 class="post-title">100 Comandos Linux que Todo Usuario Debe Conocer</h3>
+                        <div class="post-stats">
+                            <span>⭐ 15.7k</span>
+                            <span>💬 1.2k</span>
+                            <span>👁️ 89.3k</span>
+                        </div>
+                    </article>
+
+                    <article class="post-card" onclick="openPost()">
+                        <div class="post-card-header">
+                            <span class="post-type-badge">INFO</span>
+                            <span class="post-date">20 Feb 2020</span>
+                        </div>
+                        <h3 class="post-title">Ubuntu vs Mint vs Pop!_OS: Comparativa Completa 2020</h3>
+                        <div class="post-stats">
+                            <span>⭐ 6.9k</span>
+                            <span>💬 412</span>
+                            <span>👁️ 28.5k</span>
+                        </div>
+                    </article>
+
+                    <article class="post-card" onclick="openPost()">
+                        <div class="post-card-header">
+                            <span class="post-type-badge">HUMOR</span>
+                            <span class="post-date">14 Feb 2020</span>
+                        </div>
+                        <h3 class="post-title">Memes de Programadores que Solo Entenderás si Codeas</h3>
+                        <div class="post-stats">
+                            <span>⭐ 9.8k</span>
+                            <span>💬 654</span>
+                            <span>👁️ 67.2k</span>
+                        </div>
+                    </article>
+
+                    <article class="post-card" onclick="openPost()">
+                        <div class="post-card-header">
+                            <span class="post-type-badge">AYUDA</span>
+                            <span class="post-date">10 Feb 2020</span>
+                        </div>
+                        <h3 class="post-title">[SOLUCIONADO] WiFi No Funciona en Ubuntu 20.04 LTS</h3>
+                        <div class="post-stats">
+                            <span>⭐ 3.2k</span>
+                            <span>💬 189</span>
+                            <span>👁️ 15.6k</span>
+                        </div>
+                    </article>
+                </div>
+                
+                <div class="load-more">
+                    <button class="load-more-btn" onclick="loadMorePosts()">
+                        Cargar más posts
+                    </button>
+                </div>
+            </section>
+
+            <!-- Activity Chart -->
+            <div class="activity-chart">
+                <h3 class="section-title">📈 Actividad de Publicación (Últimos 12 meses)</h3>
+                <div class="chart-container">
+                    <div class="chart-bars">
+                        <div class="chart-bar" style="height: 60%" title="Ene: 12 posts"></div>
+                        <div class="chart-bar" style="height: 80%" title="Feb: 18 posts"></div>
+                        <div class="chart-bar" style="height: 100%" title="Mar: 24 posts"></div>
+                        <div class="chart-bar" style="height: 70%" title="Abr: 15 posts"></div>
+                        <div class="chart-bar" style="height: 50%" title="May: 10 posts"></div>
+                        <div class="chart-bar" style="height: 65%" title="Jun: 14 posts"></div>
+                        <div class="chart-bar" style="height: 85%" title="Jul: 20 posts"></div>
+                        <div class="chart-bar" style="height: 75%" title="Ago: 17 posts"></div>
+                        <div class="chart-bar" style="height: 90%" title="Sep: 22 posts"></div>
+                        <div class="chart-bar" style="height: 45%" title="Oct: 8 posts"></div>
+                        <div class="chart-bar" style="height: 55%" title="Nov: 11 posts"></div>
+                        <div class="chart-bar" style="height: 40%" title="Dic: 6 posts"></div>
+                    </div>
+                </div>
+                <div class="chart-labels">
+                    <span>Ene</span>
+                    <span>Feb</span>
+                    <span>Mar</span>
+                    <span>Abr</span>
+                    <span>May</span>
+                    <span>Jun</span>
+                    <span>Jul</span>
+                    <span>Ago</span>
+                    <span>Sep</span>
+                    <span>Oct</span>
+                    <span>Nov</span>
+                    <span>Dic</span>
+                </div>
+            </div>
+
+            <!-- Hidden Tab Contents (would be shown via JS) -->
+            <!-- Comments Tab -->
+            <section class="posts-section" id="comments-tab" style="display: none;">
+                <div class="comments-list">
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <span class="comment-post">En: "Tutorial de Docker para Principiantes"</span>
+                            <span class="comment-date">14 Mar 2020</span>
+                        </div>
+                        <p class="comment-text">
+                            Excelente tutorial! Me ayudó mucho con la configuración inicial. 
+                            Solo agregaría que en Ubuntu 20.04 hay que agregar el usuario al grupo docker.
+                        </p>
+                    </div>
+                    
+                    <div class="comment-item">
+                        <div class="comment-header">
+                            <span class="comment-post">En: "Los Mejores IDEs para Python"</span>
+                            <span class="comment-date">12 Mar 2020</span>
+                        </div>
+                        <p class="comment-text">
+                            PyCharm master race! Aunque VSCode con las extensiones correctas también es una joya.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Following Tab -->
+            <section class="posts-section" id="following-tab" style="display: none;">
+                <div class="connections-grid">
+                    <div class="user-card">
+                        <div class="user-card-avatar">TL</div>
+                        <div class="user-card-info">
+                            <div class="user-card-name">@TuxLover</div>
+                            <div class="user-card-stats">45.2k puntos • 128 posts</div>
+                        </div>
+                    </div>
+                    
+                    <div class="user-card">
+                        <div class="user-card-avatar">PP</div>
+                        <div class="user-card-info">
+                            <div class="user-card-name">@PelucaPelada</div>
+                            <div class="user-card-stats">89.7k puntos • 567 posts</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Tab switching
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('[id$="-tab"]').forEach(tab => {
+                tab.style.display = 'none';
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab
+            const selectedTab = document.getElementById(tabName + '-tab');
+            if (selectedTab) {
+                selectedTab.style.display = 'block';
+            }
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            showToast(`Mostrando ${tabName}`);
+        }
+
+        // Follow toggle
+        function toggleFollow() {
+            const btn = event.target;
+            if (btn.textContent.includes('Seguir')) {
+                btn.textContent = '✓ Siguiendo';
+                btn.style.background = 'var(--success)';
+                showToast('¡Ahora sigues a @LinceMacheteador!');
+            } else {
+                btn.textContent = '➕ Seguir Usuario';
+                btn.style.background = '';
+                showToast('Has dejado de seguir a @LinceMacheteador');
+            }
+        }
+
+        // Send message
+        function sendMessage() {
+            showToast('Función de mensajes próximamente...');
+        }
+
+        // Share profile
+        function shareProfile() {
+            const url = window.location.href;
+            navigator.clipboard.writeText(url).then(() => {
+                showToast('¡Enlace del perfil copiado!');
+            });
+        }
+
+        // Open post
+        function openPost() {
+            showToast('Abriendo post...');
+            // Would navigate to post page
+        }
+
+        // Load more posts
+        function loadMorePosts() {
+            showToast('Cargando más posts...');
+            // Would load more posts via API
+        }
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize chart animations
+        window.addEventListener('load', () => {
+            const bars = document.querySelectorAll('.chart-bar');
+            bars.forEach((bar, index) => {
+                setTimeout(() => {
+                    bar.style.transform = 'scaleY(1)';
+                }, index * 100);
+            });
+        });
+
+        // Achievement hover effects
+        document.querySelectorAll('.achievement').forEach(achievement => {
+            achievement.addEventListener('click', () => {
+                if (!achievement.classList.contains('locked')) {
+                    const title = achievement.getAttribute('title');
+                    showToast(`Logro: ${title}`);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

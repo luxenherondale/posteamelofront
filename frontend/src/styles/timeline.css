@@ -1,0 +1,221 @@
+/* Timeline Component Styles */
+.timeline {
+  position: relative;
+  margin: 1.5rem 0;
+}
+
+/* Vertical Timeline */
+.timeline-vertical {
+  padding-left: 2rem;
+}
+
+.timeline-vertical::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 8px;
+  width: 2px;
+  background-color: var(--border);
+}
+
+.timeline-vertical .timeline-item {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.timeline-vertical .timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-vertical .timeline-marker {
+  position: absolute;
+  top: 0;
+  left: -2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  background-color: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.timeline-vertical .timeline-marker-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--text-dim);
+}
+
+/* Timeline item status */
+.timeline-item-completed .timeline-marker {
+  background-color: var(--success);
+  border-color: var(--success);
+}
+
+.timeline-item-completed .timeline-marker-icon {
+  color: white;
+}
+
+.timeline-item-current .timeline-marker {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.timeline-item-current .timeline-marker-icon {
+  color: white;
+}
+
+.timeline-item-pending .timeline-marker {
+  background-color: var(--surface);
+  border-color: var(--border);
+}
+
+/* Timeline content */
+.timeline-content {
+  padding: 0.5rem 0;
+}
+
+.timeline-header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.timeline-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.timeline-date {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.timeline-body {
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+/* Alternating Timeline */
+.timeline-alternating {
+  padding-left: 0;
+}
+
+.timeline-alternating::before {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.timeline-alternating .timeline-item {
+  padding-left: 50%;
+  padding-right: 1rem;
+}
+
+.timeline-alternating .timeline-item-left {
+  padding-left: 0;
+  padding-right: 50%;
+  text-align: right;
+}
+
+.timeline-alternating .timeline-item-right {
+  padding-left: 50%;
+  padding-right: 0;
+  text-align: left;
+}
+
+.timeline-alternating .timeline-marker {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.timeline-alternating .timeline-item-left .timeline-content {
+  padding-right: 1rem;
+}
+
+.timeline-alternating .timeline-item-right .timeline-content {
+  padding-left: 1rem;
+}
+
+.timeline-alternating .timeline-item-left .timeline-header {
+  justify-content: flex-end;
+}
+
+/* Horizontal Timeline */
+.timeline-horizontal {
+  display: flex;
+  overflow-x: auto;
+  padding: 2rem 0 1rem;
+}
+
+.timeline-horizontal::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--border);
+}
+
+.timeline-horizontal .timeline-item {
+  flex: 0 0 auto;
+  width: 200px;
+  padding: 0 1rem;
+}
+
+.timeline-horizontal .timeline-marker {
+  position: absolute;
+  top: -2rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.timeline-horizontal .timeline-content {
+  text-align: center;
+  padding-top: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .timeline-alternating {
+    padding-left: 2rem;
+  }
+  
+  .timeline-alternating::before {
+    left: 8px;
+    transform: none;
+  }
+  
+  .timeline-alternating .timeline-item,
+  .timeline-alternating .timeline-item-left,
+  .timeline-alternating .timeline-item-right {
+    padding-left: 0;
+    padding-right: 0;
+    text-align: left;
+  }
+  
+  .timeline-alternating .timeline-marker {
+    left: -2rem;
+    transform: none;
+  }
+  
+  .timeline-alternating .timeline-item-left .timeline-content,
+  .timeline-alternating .timeline-item-right .timeline-content {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  
+  .timeline-alternating .timeline-item-left .timeline-header {
+    justify-content: flex-start;
+  }
+}

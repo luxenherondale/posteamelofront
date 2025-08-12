@@ -1,0 +1,85 @@
+/* Rating Component Styles */
+.rating-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  color: #d1d1d1;
+}
+
+.rating-readonly {
+  cursor: default;
+}
+
+.rating-focused {
+  outline: 2px solid var(--primary);
+  border-radius: 4px;
+}
+
+.rating-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.rating-item:hover {
+  transform: scale(1.1);
+}
+
+.rating-item.active {
+  color: #ffc107;
+}
+
+/* Rating sizes */
+.rating-sm .rating-item {
+  width: 16px;
+  height: 16px;
+  margin-right: 2px;
+}
+
+.rating-md .rating-item {
+  width: 24px;
+  height: 24px;
+  margin-right: 4px;
+}
+
+.rating-lg .rating-item {
+  width: 32px;
+  height: 32px;
+  margin-right: 6px;
+}
+
+.rating-item:last-child {
+  margin-right: 0;
+}
+
+/* Rating value */
+.rating-value {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+/* Rating variants */
+.rating-heart .rating-item.active {
+  color: #f44336;
+}
+
+.rating-primary .rating-item.active {
+  color: var(--primary);
+}
+
+/* Animated rating */
+.rating-animated .rating-item {
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.3s ease;
+}
+
+.rating-animated .rating-item.active {
+  transform: scale(1.1) rotate(5deg);
+}

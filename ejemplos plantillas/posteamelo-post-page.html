@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[MEGAPOST] La Historia Completa de Taringa! 2004-2020 - Posteamelo.com</title>
+    <meta name="description" content="Post archivado de Taringa: La historia completa de Taringa desde sus inicios hasta 2020. Un viaje nostálgico por la comunidad más grande de habla hispana.">
+    <meta name="keywords" content="taringa, historia, megapost, comunidad, argentina, nostalgia">
+    <meta name="author" content="@LinceMacheteador">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="[MEGAPOST] La Historia Completa de Taringa! 2004-2020">
+    <meta property="og:description" content="Un viaje nostálgico por la historia de Taringa, la comunidad más grande de habla hispana.">
+    <meta property="og:image" content="https://posteamelo.com/images/posts/historia-taringa.jpg">
+    <meta property="article:author" content="LinceMacheteador">
+    <meta property="article:published_time" content="2020-03-15T10:30:00Z">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2196F3;
+            --primary-dark: #1976D2;
+            --secondary: #FF5722;
+            --background: #0f0f0f;
+            --surface: #1a1a1a;
+            --surface-light: #252525;
+            --surface-lighter: #2f2f2f;
+            --text: #e0e0e0;
+            --text-dim: #999;
+            --border: #333;
+            --success: #4CAF50;
+            --warning: #FFC107;
+            --danger: #f44336;
+            --info: #00BCD4;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(33, 150, 243, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255, 87, 34, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            animation: drift 20s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-20px, -20px) scale(1.1); }
+        }
+
+        /* Header (same as homepage) */
+        header {
+            background: linear-gradient(135deg, var(--surface) 0%, var(--surface-light) 100%);
+            border-bottom: 2px solid var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 20px rgba(33, 150, 243, 0.5);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        .breadcrumb span {
+            color: var(--text-dim);
+        }
+
+        /* Main Layout */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+        }
+
+        /* Post Container */
+        .post-container {
+            background: var(--surface);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Post Header */
+        .post-header {
+            background: linear-gradient(135deg, var(--surface-light) 0%, var(--surface) 100%);
+            padding: 2rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .post-title {
+            font-size: 2.2rem;
+            color: var(--text);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .author-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .author-name {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .author-name:hover {
+            color: var(--secondary);
+        }
+
+        .post-date {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .post-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin-left: auto;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-dim);
+        }
+
+        .stat-item .icon {
+            font-size: 1.2rem;
+        }
+
+        .hit-counter {
+            background: var(--surface-lighter);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+            color: var(--warning);
+            animation: countUp 1s ease-out;
+        }
+
+        @keyframes countUp {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        /* Post Actions Bar */
+        .post-actions {
+            background: var(--surface-lighter);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .voting-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .points-display {
+            background: linear-gradient(135deg, var(--success), #66BB6A);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            min-width: 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .points-display::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .give-points-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .give-points-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(33, 150, 243, 0.4);
+        }
+
+        .give-points-btn:disabled {
+            background: var(--surface-lighter);
+            color: var(--text-dim);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .points-selector {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--surface);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-top: 0.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 100;
+        }
+
+        .points-selector.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .points-options {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .points-option {
+            background: var(--surface-light);
+            border: 2px solid transparent;
+            color: var(--text);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .points-option:hover {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .points-option.selected {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .share-btn {
+            background: var(--surface-lighter);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text);
+        }
+
+        .share-btn:hover {
+            transform: translateY(-3px) rotate(360deg);
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Post Body */
+        .post-body {
+            padding: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text);
+            /* This section will contain the preserved post content */
+            min-height: 500px;
+        }
+
+        .post-body h2 {
+            color: var(--primary);
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .post-body h3 {
+            color: var(--secondary);
+            margin: 1.5rem 0 0.8rem;
+        }
+
+        .post-body img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .post-body blockquote {
+            background: var(--surface-lighter);
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .post-body code {
+            background: var(--surface-lighter);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .post-body pre {
+            background: var(--surface-lighter);
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        /* Post Footer */
+        .post-footer {
+            background: var(--surface-lighter);
+            padding: 1.5rem 2rem;
+            border-top: 2px solid var(--border);
+        }
+
+        .post-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            background: var(--surface);
+            color: var(--text-dim);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .tag:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .archive-info {
+            background: var(--info);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .archive-info .icon {
+            font-size: 1.5rem;
+        }
+
+        /* Comments Section */
+        .comments-section {
+            background: var(--surface);
+            border-radius: 16px;
+            margin-top: 2rem;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .comments-header {
+            background: linear-gradient(135deg, var(--surface-light) 0%, var(--surface) 100%);
+            padding: 1.5rem 2rem;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .comments-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .comments-count {
+            background: var(--secondary);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .comments-sort {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .sort-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .sort-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .sort-btn:hover:not(.active) {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .comments-list {
+            padding: 1rem;
+        }
+
+        .comment {
+            background: var(--surface-lighter);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .comment:hover {
+            transform: translateX(5px);
+            box-shadow: -5px 0 20px rgba(33, 150, 243, 0.2);
+        }
+
+        .comment.highlighted {
+            border: 2px solid var(--warning);
+            background: linear-gradient(135deg, var(--surface-lighter), var(--surface));
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .comment-author {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .comment-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .comment-author-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .comment-author-name {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .comment-author-name:hover {
+            color: var(--secondary);
+        }
+
+        .comment-date {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        .comment-number {
+            background: var(--surface);
+            color: var(--text-dim);
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+        }
+
+        .comment-body {
+            color: var(--text);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .comment-footer {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .comment-votes {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .vote-btn {
+            background: var(--surface);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-dim);
+        }
+
+        .vote-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .vote-btn.upvote:hover {
+            background: var(--success);
+            color: white;
+        }
+
+        .vote-btn.downvote:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .vote-count {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .comment-reply {
+            background: var(--surface);
+            color: var(--text-dim);
+            border: 1px solid var(--border);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            margin-left: auto;
+        }
+
+        .comment-reply:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .load-more-comments {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .load-more-comments button {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .load-more-comments button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(33, 150, 243, 0.4);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Author Card */
+        .author-card {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .author-card-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .author-card-name {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .author-card-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+            padding: 1rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .author-stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .author-stat-value {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--text);
+        }
+
+        .author-stat-label {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+
+        .follow-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--secondary), #FF7043);
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .follow-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 87, 34, 0.4);
+        }
+
+        /* Related Posts */
+        .related-posts {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .related-posts h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .related-post {
+            display: block;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: var(--surface-light);
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .related-post:hover {
+            transform: translateX(5px);
+            background: linear-gradient(90deg, var(--primary) 0%, transparent 100%);
+        }
+
+        .related-post-title {
+            color: var(--text);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .related-post-meta {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Ad Block */
+        .ad-block {
+            background: var(--surface);
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-dim);
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ad-block::before {
+            content: 'AD';
+            position: absolute;
+            font-size: 80px;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.05);
+            transform: rotate(-15deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .post-title {
+                font-size: 1.5rem;
+            }
+            
+            .post-meta {
+                flex-direction: column;
+                align-items: start;
+            }
+            
+            .post-stats {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+            
+            .post-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .voting-section {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .share-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--surface);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            color: var(--text);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            border-color: var(--success);
+            background: linear-gradient(135deg, var(--surface), rgba(76, 175, 80, 0.1));
+        }
+
+        .toast.error {
+            border-color: var(--danger);
+            background: linear-gradient(135deg, var(--surface), rgba(244, 67, 54, 0.1));
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (same as homepage) -->
+    <header role="banner">
+        <nav class="header-content" aria-label="Navegación principal">
+            <a href="/" class="logo" aria-label="Posteamelo - Página principal">
+                <div class="logo-icon" aria-hidden="true">P!</div>
+                <span>Posteamelo</span>
+            </a>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Inicio</a>
+        <span>›</span>
+        <a href="/categoria/megaposts">Megaposts</a>
+        <span>›</span>
+        <span>La Historia Completa de Taringa!</span>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Main Content -->
+        <main role="main">
+            <!-- Post Container -->
+            <article class="post-container">
+                <!-- Post Header -->
+                <header class="post-header">
+                    <h1 class="post-title">[MEGAPOST] La Historia Completa de Taringa! 2004-2020</h1>
+                    <div class="post-meta">
+                        <div class="author-info">
+                            <div class="author-avatar">LM</div>
+                            <div class="author-details">
+                                <a href="/usuario/lincemacheteador" class="author-name">@LinceMacheteador</a>
+                                <time class="post-date" datetime="2020-03-15T10:30:00Z">15 de Marzo, 2020 • Archivado: 8 Nov, 2024</time>
+                            </div>
+                        </div>
+                        <div class="post-stats">
+                            <div class="stat-item">
+                                <span class="icon">💬</span>
+                                <span>847</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="icon">⭐</span>
+                                <span>12.5k</span>
+                            </div>
+                            <div class="stat-item hit-counter">
+                                <span class="icon">👁️</span>
+                                <span id="hitCount">45,892</span> vistas
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Post Actions Bar -->
+                <div class="post-actions">
+                    <div class="voting-section">
+                        <div class="points-display">
+                            <span id="totalPoints">12,540</span> puntos
+                        </div>
+                        <button class="give-points-btn" onclick="togglePointsSelector()" id="givePointsBtn">
+                            ⭐ Dar Puntos
+                        </button>
+                        <div class="points-selector" id="pointsSelector">
+                            <div class="points-options">
+                                <button class="points-option" data-points="1">+1</button>
+                                <button class="points-option" data-points="2">+2</button>
+                                <button class="points-option" data-points="3">+3</button>
+                                <button class="points-option" data-points="5">+5</button>
+                                <button class="points-option" data-points="8">+8</button>
+                                <button class="points-option" data-points="10">+10</button>
+                            </div>
+                            <small style="color: var(--text-dim);">Selecciona cuántos puntos dar</small>
+                        </div>
+                    </div>
+                    <div class="share-buttons">
+                        <button class="share-btn" onclick="shareOnTwitter()" title="Compartir en Twitter">𝕏</button>
+                        <button class="share-btn" onclick="shareOnFacebook()" title="Compartir en Facebook">f</button>
+                        <button class="share-btn" onclick="shareOnWhatsApp()" title="Compartir en WhatsApp">💬</button>
+                        <button class="share-btn" onclick="copyLink()" title="Copiar enlace">🔗</button>
+                    </div>
+                </div>
+
+                <!-- Post Body - This is where the preserved content goes -->
+                <div class="post-body" id="postContent">
+                    <!-- PRESERVED POST CONTENT SECTION -->
+                    <!-- This area will be populated with the actual archived post content -->
+                    <p><strong>Nota:</strong> Este es un ejemplo del área donde se insertaría el contenido preservado del post original. El contenido real del post archivado se cargaría dinámicamente aquí, manteniendo todo el formato original, imágenes, enlaces y estructura.</p>
+                    
+                    <h2>📚 Los Inicios (2004-2006)</h2>
+                    <p>Taringa! nació en 2004 como un simple foro de descargas. Fernando Sanz, su creador, nunca imaginó que se convertiría en la comunidad más grande de habla hispana...</p>
+                    
+                    <blockquote>
+                        "La inteligencia colectiva" - El lema que definió una era
+                    </blockquote>
+                    
+                    <h2>🚀 La Era Dorada (2007-2012)</h2>
+                    <p>Durante estos años, Taringa! experimentó un crecimiento exponencial. Los posts de calidad, los tutoriales épicos y los megaposts legendarios definieron esta época...</p>
+                    
+                    <h3>Momentos Icónicos</h3>
+                    <ul>
+                        <li>El Gran DDoS de 2009</li>
+                        <li>La llegada de los NFU (Novatos, Full Users)</li>
+                        <li>El sistema de puntos y los Top Posts</li>
+                        <li>Los Taringa Awards</li>
+                    </ul>
+                    
+                    <p>[El contenido completo del post continuaría aquí...]</p>
+                    <!-- END OF PRESERVED CONTENT SECTION -->
+                </div>
+
+                <!-- Post Footer -->
+                <footer class="post-footer">
+                    <div class="post-tags">
+                        <a href="/tag/taringa" class="tag">#taringa</a>
+                        <a href="/tag/historia" class="tag">#historia</a>
+                        <a href="/tag/megapost" class="tag">#megapost</a>
+                        <a href="/tag/nostalgia" class="tag">#nostalgia</a>
+                        <a href="/tag/comunidad" class="tag">#comunidad</a>
+                    </div>
+                    <div class="archive-info">
+                        <span class="icon">📦</span>
+                        <div>
+                            <strong>Post Archivado</strong><br>
+                            Este post fue preservado el 8 de Noviembre de 2024. Todos los enlaces han sido verificados y actualizados. 
+                            Contenido original sin modificaciones.
+                        </div>
+                    </div>
+                </footer>
+            </article>
+
+            <!-- Comments Section -->
+            <section class="comments-section" id="comments">
+                <div class="comments-header">
+                    <h2 class="comments-title">
+                        💬 Comentarios Archivados
+                        <span class="comments-count">847</span>
+                    </h2>
+                    <div class="comments-sort">
+                        <button class="sort-btn active" onclick="sortComments('best')">Mejores</button>
+                        <button class="sort-btn" onclick="sortComments('old')">Antiguos</button>
+                        <button class="sort-btn" onclick="sortComments('new')">Recientes</button>
+                    </div>
+                </div>
+                
+                <div class="comments-list">
+                    <!-- Highlighted Top Comment -->
+                    <div class="comment highlighted">
+                        <div class="comment-header">
+                            <div class="comment-author">
+                                <div class="comment-avatar">PP</div>
+                                <div class="comment-author-info">
+                                    <a href="/usuario/pelucapelada" class="comment-author-name">@PelucaPelada</a>
+                                    <span class="comment-date">15 Mar 2020, 11:45</span>
+                                </div>
+                            </div>
+                            <span class="comment-number">#1</span>
+                        </div>
+                        <div class="comment-body">
+                            <p>Tremendo post lince! Me hiciste lagrimear con la nostalgia. Todavía recuerdo cuando era NFU y esperaba los domingos para poder postear. 
+                            Qué épocas aquellas cuando los posts de calidad reinaban y la comunidad era unida. +10 y a favoritos!</p>
+                        </div>
+                        <div class="comment-footer">
+                            <div class="comment-votes">
+                                <button class="vote-btn upvote">👍</button>
+                                <span class="vote-count">+523</span>
+                                <button class="vote-btn downvote">👎</button>
+                            </div>
+                            <button class="comment-reply">Responder</button>
+                        </div>
+                    </div>
+
+                    <!-- Regular Comments -->
+                    <div class="comment">
+                        <div class="comment-header">
+                            <div class="comment-author">
+                                <div class="comment-avatar">EM</div>
+                                <div class="comment-author-info">
+                                    <a href="/usuario/elmachoman" class="comment-author-name">@ElMachoMan</a>
+                                    <span class="comment-date">15 Mar 2020, 12:30</span>
+                                </div>
+                            </div>
+                            <span class="comment-number">#2</span>
+                        </div>
+                        <div class="comment-body">
+                            <p>Ufff hermano, qué recuerdos. Yo estuve desde 2006 y vi todo el crecimiento. 
+                            Los posts de @diego_banfield, los tutoriales de diseño, las peleas en MI... Todo era épico!</p>
+                        </div>
+                        <div class="comment-footer">
+                            <div class="comment-votes">
+                                <button class="vote-btn upvote">👍</button>
+                                <span class="vote-count">+89</span>
+                                <button class="vote-btn downvote">👎</button>
+                            </div>
+                            <button class="comment-reply">Responder</button>
+                        </div>
+                    </div>
+
+                    <div class="comment">
+                        <div class="comment-header">
+                            <div class="comment-author">
+                                <div class="comment-avatar">TG</div>
+                                <div class="comment-author-info">
+                                    <a href="/usuario/taringagirl2008" class="comment-author-name">@TaringaGirl2008</a>
+                                    <span class="comment-date">15 Mar 2020, 14:15</span>
+                                </div>
+                            </div>
+                            <span class="comment-number">#3</span>
+                        </div>
+                        <div class="comment-body">
+                            <p>Denunciado maquinola, despedite de tu cuenta rufián! Jajaja no mentira, excelente post. 
+                            Me acuerdo cuando había que esperar para ser NFU y poder comentar. Qué tiempos!</p>
+                        </div>
+                        <div class="comment-footer">
+                            <div class="comment-votes">
+                                <button class="vote-btn upvote">👍</button>
+                                <span class="vote-count">+156</span>
+                                <button class="vote-btn downvote">👎</button>
+                            </div>
+                            <button class="comment-reply">Responder</button>
+                        </div>
+                    </div>
+
+                    <div class="comment">
+                        <div class="comment-header">
+                            <div class="comment-author">
+                                <div class="comment-avatar">V9</div>
+                                <div class="comment-author-info">
+                                    <a href="/usuario/v9forever" class="comment-author-name">@V9Forever</a>
+                                    <span class="comment-date">15 Mar 2020, 16:45</span>
+                                </div>
+                            </div>
+                            <span class="comment-number">#4</span>
+                        </div>
+                        <div class="comment-body">
+                            <p>La V9 siempre será la mejor versión. El diseño minimalista, los shouts, todo era perfecto. 
+                            Este post me trajo muchos recuerdos, gracias por el trabajo!</p>
+                        </div>
+                        <div class="comment-footer">
+                            <div class="comment-votes">
+                                <button class="vote-btn upvote">👍</button>
+                                <span class="vote-count">+234</span>
+                                <button class="vote-btn downvote">👎</button>
+                            </div>
+                            <button class="comment-reply">Responder</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="load-more-comments">
+                    <button onclick="loadMoreComments()">Cargar más comentarios (843 restantes)</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" role="complementary">
+            <!-- Author Card -->
+            <div class="author-card">
+                <div class="author-card-avatar">LM</div>
+                <h3 class="author-card-name">@LinceMacheteador</h3>
+                <div class="author-card-stats">
+                    <div class="author-stat">
+                        <span class="author-stat-value">342</span>
+                        <span class="author-stat-label">Posts</span>
+                    </div>
+                    <div class="author-stat">
+                        <span class="author-stat-value">125.4k</span>
+                        <span class="author-stat-label">Puntos</span>
+                    </div>
+                </div>
+                <button class="follow-btn" onclick="followAuthor()">
+                    ➕ Seguir Usuario
+                </button>
+            </div>
+
+            <!-- Ad Block -->
+            <div class="ad-block" aria-label="Espacio publicitario">
+                <span>Espacio Publicitario<br>350x250</span>
+            </div>
+
+            <!-- Related Posts -->
+            <section class="related-posts">
+                <h3>🔗 Posts Relacionados</h3>
+                
+                <a href="/post/mejores-memes-taringa" class="related-post">
+                    <div class="related-post-title">Los 100 Mejores Memes de Taringa!</div>
+                    <div class="related-post-meta">
+                        <span>@MemeLord2015</span>
+                        <span>8.2k puntos</span>
+                    </div>
+                </a>
+
+                <a href="/post/tutorial-photoshop-cs6" class="related-post">
+                    <div class="related-post-title">[MEGAPOST] Tutorial Completo Photoshop CS6</div>
+                    <div class="related-post-meta">
+                        <span>@DesignPro</span>
+                        <span>15.7k puntos</span>
+                    </div>
+                </a>
+
+                <a href="/post/peliculas-2010-2020" class="related-post">
+                    <div class="related-post-title">Las Mejores Películas de la Década 2010-2020</div>
+                    <div class="related-post-meta">
+                        <span>@CineFan90</span>
+                        <span>6.8k puntos</span>
+                    </div>
+                </a>
+
+                <a href="/post/juegos-retro-emuladores" class="related-post">
+                    <div class="related-post-title">Guía Definitiva: Emuladores y Juegos Retro</div>
+                    <div class="related-post-meta">
+                        <span>@RetroGamer</span>
+                        <span>9.3k puntos</span>
+                    </div>
+                </a>
+
+                <a href="/post/argentina-mundial-86" class="related-post">
+                    <div class="related-post-title">Argentina Campeón Mundial 86 - Historia Completa</div>
+                    <div class="related-post-meta">
+                        <span>@AlbiCeleste</span>
+                        <span>11.2k puntos</span>
+                    </div>
+                </a>
+            </section>
+
+            <!-- Another Ad -->
+            <div class="ad-block" style="min-height: 600px;" aria-label="Espacio publicitario vertical">
+                <span>Espacio Publicitario<br>350x600</span>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Initialize hit counter animation
+        window.addEventListener('load', () => {
+            const hitCount = document.getElementById('hitCount');
+            const finalCount = 45892;
+            let currentCount = 45000;
+            
+            const increment = () => {
+                if (currentCount < finalCount) {
+                    currentCount += Math.floor(Math.random() * 50) + 10;
+                    if (currentCount > finalCount) currentCount = finalCount;
+                    hitCount.textContent = currentCount.toLocaleString();
+                    setTimeout(increment, 50);
+                }
+            };
+            
+            setTimeout(increment, 500);
+            
+            // Increment view count (simulate)
+            setTimeout(() => {
+                hitCount.textContent = (finalCount + 1).toLocaleString();
+            }, 3000);
+        });
+
+        // Points system
+        let pointsGiven = false;
+        
+        function togglePointsSelector() {
+            const selector = document.getElementById('pointsSelector');
+            selector.classList.toggle('active');
+        }
+
+        // Points options
+        document.querySelectorAll('.points-option').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (pointsGiven) {
+                    showToast('Ya has dado puntos a este post', 'error');
+                    return;
+                }
+                
+                const points = parseInt(this.dataset.points);
+                const totalPoints = document.getElementById('totalPoints');
+                const currentPoints = parseInt(totalPoints.textContent.replace(',', ''));
+                const newPoints = currentPoints + points;
+                
+                // Animate points increase
+                totalPoints.textContent = newPoints.toLocaleString();
+                
+                // Disable points button
+                const givePointsBtn = document.getElementById('givePointsBtn');
+                givePointsBtn.textContent = '✓ Puntos dados';
+                givePointsBtn.disabled = true;
+                
+                // Hide selector
+                document.getElementById('pointsSelector').classList.remove('active');
+                
+                pointsGiven = true;
+                showToast(`¡Has dado ${points} puntos al post!`, 'success');
+            });
+        });
+
+        // Share functions
+        function shareOnTwitter() {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent('Mira este post archivado de Taringa!');
+            window.open(`https://twitter.com/intent/tweet?url=${url}&text=${text}`, '_blank');
+        }
+
+        function shareOnFacebook() {
+            const url = encodeURIComponent(window.location.href);
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
+        }
+
+        function shareOnWhatsApp() {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent('Mira este post archivado de Taringa!');
+            window.open(`https://wa.me/?text=${text}%20${url}`, '_blank');
+        }
+
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                showToast('¡Enlace copiado al portapapeles!', 'success');
+            });
+        }
+
+        // Comment voting
+        document.querySelectorAll('.vote-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const voteCount = this.parentElement.querySelector('.vote-count');
+                const currentVotes = parseInt(voteCount.textContent);
+                
+                if (this.classList.contains('upvote')) {
+                    voteCount.textContent = `+${currentVotes + 1}`;
+                    this.style.background = 'var(--success)';
+                    this.style.color = 'white';
+                } else {
+                    voteCount.textContent = `+${currentVotes - 1}`;
+                    this.style.background = 'var(--danger)';
+                    this.style.color = 'white';
+                }
+                
+                this.disabled = true;
+            });
+        });
+
+        // Sort comments
+        function sortComments(type) {
+            document.querySelectorAll('.sort-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Here you would implement actual sorting logic
+            showToast(`Comentarios ordenados por: ${type}`, 'success');
+        }
+
+        // Load more comments
+        function loadMoreComments() {
+            // Simulate loading more comments
+            showToast('Cargando más comentarios...', 'success');
+            // Here you would implement actual comment loading
+        }
+
+        // Follow author
+        function followAuthor() {
+            const btn = event.target;
+            if (btn.textContent.includes('Seguir')) {
+                btn.textContent = '✓ Siguiendo';
+                btn.style.background = 'var(--success)';
+                showToast('¡Ahora sigues a @LinceMacheteador!', 'success');
+            } else {
+                btn.textContent = '➕ Seguir Usuario';
+                btn.style.background = '';
+                showToast('Has dejado de seguir a @LinceMacheteador', 'error');
+            }
+        }
+
+        // Toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Close points selector when clicking outside
+        document.addEventListener('click', (e) => {
+            const selector = document.getElementById('pointsSelector');
+            const btn = document.getElementById('givePointsBtn');
+            
+            if (!selector.contains(e.target) && e.target !== btn) {
+                selector.classList.remove('active');
+            }
+        });
+
+        // Smooth scroll to comments
+        if (window.location.hash === '#comments') {
+            document.getElementById('comments').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

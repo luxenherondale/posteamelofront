@@ -1,0 +1,115 @@
+/* Table Component Styles */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  color: var(--text);
+}
+
+.table th,
+.table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.table th {
+  background-color: var(--surface-alt);
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover {
+  background-color: var(--hover-bg);
+}
+
+/* Sortable columns */
+.table th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.table th.sortable:hover {
+  background-color: var(--hover-bg);
+}
+
+.sort-icon {
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+.table th.sorted-asc .sort-icon,
+.table th.sorted-desc .sort-icon {
+  opacity: 1;
+}
+
+/* Clickable rows */
+.table tr.clickable {
+  cursor: pointer;
+}
+
+/* Selected rows */
+.table tr.selected {
+  background-color: rgba(var(--primary-rgb), 0.1);
+}
+
+.table tr.selected:hover {
+  background-color: rgba(var(--primary-rgb), 0.15);
+}
+
+/* Checkbox cell */
+.table-checkbox-cell {
+  width: 40px;
+  text-align: center;
+}
+
+/* Empty state */
+.table-empty-cell {
+  text-align: center;
+  padding: 2rem !important;
+  color: var(--text-dim);
+}
+
+/* Table variants */
+.table-striped tbody tr:nth-child(odd) {
+  background-color: var(--surface-alt);
+}
+
+.table-bordered th,
+.table-bordered td {
+  border: 1px solid var(--border);
+}
+
+.table-compact th,
+.table-compact td {
+  padding: 0.5rem 0.75rem;
+}
+
+/* Responsive tables */
+@media (max-width: 768px) {
+  .table-responsive {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .table-responsive .table {
+    width: 100%;
+    min-width: 500px;
+  }
+}

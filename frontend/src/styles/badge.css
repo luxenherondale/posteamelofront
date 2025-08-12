@@ -1,0 +1,124 @@
+/* Badge Component Styles */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  border-radius: 4px;
+}
+
+/* Badge sizes */
+.badge-small {
+  padding: 0.2rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+.badge-medium {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.badge-large {
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+}
+
+/* Badge variants */
+.badge-primary {
+  background-color: var(--primary);
+  color: white;
+}
+
+.badge-success {
+  background-color: var(--success);
+  color: white;
+}
+
+.badge-warning {
+  background-color: var(--warning);
+  color: #333;
+}
+
+.badge-danger {
+  background-color: #f44336;
+  color: white;
+}
+
+.badge-info {
+  background-color: #03a9f4;
+  color: white;
+}
+
+/* Pill shape */
+.badge-pill {
+  border-radius: 50px;
+}
+
+/* Outline style */
+.badge-outline {
+  background-color: transparent;
+}
+
+.badge-outline.badge-primary {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+.badge-outline.badge-success {
+  border: 1px solid var(--success);
+  color: var(--success);
+}
+
+.badge-outline.badge-warning {
+  border: 1px solid var(--warning);
+  color: var(--warning);
+}
+
+.badge-outline.badge-danger {
+  border: 1px solid #f44336;
+  color: #f44336;
+}
+
+.badge-outline.badge-info {
+  border: 1px solid #03a9f4;
+  color: #03a9f4;
+}
+
+/* Badge with icon */
+.badge-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* Dot badge */
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.badge-dot.badge-primary {
+  background-color: var(--primary);
+}
+
+.badge-dot.badge-success {
+  background-color: var(--success);
+}
+
+.badge-dot.badge-warning {
+  background-color: var(--warning);
+}
+
+.badge-dot.badge-danger {
+  background-color: #f44336;
+}
+
+.badge-dot.badge-info {
+  background-color: #03a9f4;
+}

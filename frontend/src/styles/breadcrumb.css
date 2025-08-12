@@ -1,0 +1,87 @@
+/* Breadcrumb Component Styles */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 0;
+  margin-bottom: 1rem;
+}
+
+.breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.breadcrumb-item {
+  display: flex;
+  align-items: center;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+.breadcrumb-link {
+  color: var(--primary);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s ease;
+}
+
+.breadcrumb-link:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+.breadcrumb-text {
+  color: var(--text);
+}
+
+.breadcrumb-separator {
+  margin: 0 0.5rem;
+  color: var(--text-dim);
+}
+
+.breadcrumb-icon {
+  display: flex;
+  align-items: center;
+  margin-right: 0.35rem;
+}
+
+/* Breadcrumb variants */
+.breadcrumb-sm {
+  font-size: 0.85rem;
+}
+
+.breadcrumb-sm .breadcrumb-separator {
+  margin: 0 0.35rem;
+}
+
+.breadcrumb-lg {
+  font-size: 1.05rem;
+}
+
+.breadcrumb-lg .breadcrumb-separator {
+  margin: 0 0.65rem;
+}
+
+/* Breadcrumb with background */
+.breadcrumb-bg {
+  background-color: var(--surface-alt);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .breadcrumb {
+    padding: 0.5rem 0;
+    margin-bottom: 0.75rem;
+  }
+  
+  .breadcrumb-item {
+    font-size: 0.85rem;
+  }
+}

@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux - Categoría | Posteamelo.com - Archivo de Taringa!</title>
+    <meta name="description" content="Los mejores posts archivados sobre Linux de Taringa. Tutoriales, guías, distribuciones, comandos y más contenido de la comunidad.">
+    <meta name="keywords" content="linux, ubuntu, debian, arch, tutoriales, comandos, terminal, open source, taringa">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Linux - Posts Archivados de Taringa!">
+    <meta property="og:description" content="Explora los mejores posts sobre Linux archivados de Taringa.">
+    <meta property="og:image" content="https://posteamelo.com/images/categories/linux.jpg">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2196F3;
+            --primary-dark: #1976D2;
+            --secondary: #FF5722;
+            --accent: #4CAF50;
+            --background: #0f0f0f;
+            --surface: #1a1a1a;
+            --surface-light: #252525;
+            --surface-lighter: #2f2f2f;
+            --text: #e0e0e0;
+            --text-dim: #999;
+            --border: #333;
+            --success: #4CAF50;
+            --warning: #FFC107;
+            --danger: #f44336;
+            --info: #00BCD4;
+            --linux-color: #FCC624;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(33, 150, 243, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255, 87, 34, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            animation: drift 20s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-20px, -20px) scale(1.1); }
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--surface) 0%, var(--surface-light) 100%);
+            border-bottom: 2px solid var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 20px rgba(33, 150, 243, 0.5);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+
+        /* Category Header */
+        .category-header {
+            background: linear-gradient(135deg, var(--surface) 0%, var(--surface-light) 100%);
+            border-bottom: 2px solid var(--linux-color);
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-header::before {
+            content: '🐧';
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 120px;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(-50%) translateX(0); }
+            50% { transform: translateY(-50%) translateX(-20px); }
+        }
+
+        .category-header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-title {
+            font-size: 3rem;
+            color: var(--linux-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--linux-color), #FFD54F);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .category-description {
+            color: var(--text);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-stats {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--surface-lighter);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .stat-value {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem 2rem;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+        }
+
+        /* Sidebar Filters */
+        .sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .filter-section {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .filter-section:hover {
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .filter-section h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Search Filter */
+        .search-filter {
+            position: relative;
+        }
+
+        .search-filter input {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--surface-light);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            transition: all 0.3s ease;
+        }
+
+        .search-filter input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(33, 150, 243, 0.3);
+        }
+
+        .search-filter button {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary);
+            border: none;
+            padding: 0.5rem;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-filter button:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Year Filter */
+        .year-filter {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+        }
+
+        .year-btn {
+            background: var(--surface-light);
+            border: 2px solid var(--border);
+            color: var(--text);
+            padding: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .year-btn:hover {
+            border-color: var(--primary);
+            background: var(--surface-lighter);
+        }
+
+        .year-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* Tag Filter */
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag-filter {
+            background: var(--surface-light);
+            color: var(--text-dim);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            position: relative;
+        }
+
+        .tag-filter:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .tag-filter.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .tag-count {
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+
+        /* Sort Options */
+        .sort-select {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--surface-light);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sort-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Points Range */
+        .range-slider {
+            margin-top: 1rem;
+        }
+
+        .range-inputs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .range-inputs input {
+            flex: 1;
+            padding: 0.5rem;
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+
+        .slider {
+            width: 100%;
+            height: 6px;
+            background: var(--surface-light);
+            border-radius: 3px;
+            position: relative;
+            margin: 1rem 0;
+        }
+
+        .slider-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+            width: 60%;
+        }
+
+        /* Clear Filters */
+        .clear-filters {
+            width: 100%;
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .clear-filters:hover {
+            background: #d32f2f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(244, 67, 54, 0.4);
+        }
+
+        /* Main Content Area */
+        .main-content {
+            min-height: 100vh;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border);
+        }
+
+        .results-info {
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .results-count {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .view-options {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .view-btn {
+            background: var(--surface-light);
+            border: 2px solid var(--border);
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-dim);
+        }
+
+        .view-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .view-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* Posts Grid */
+        .posts-container {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .posts-container.grid-view {
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        }
+
+        .posts-container.list-view {
+            grid-template-columns: 1fr;
+        }
+
+        /* Post Card */
+        .post-card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .post-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(33, 150, 243, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .post-card:hover::before {
+            left: 100%;
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(33, 150, 243, 0.2);
+            border-color: var(--primary);
+        }
+
+        .post-card.pinned {
+            border: 2px solid var(--warning);
+            background: linear-gradient(135deg, var(--surface), rgba(255, 193, 7, 0.1));
+        }
+
+        .pinned-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--warning);
+            color: black;
+            padding: 0.3rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .post-type {
+            background: linear-gradient(135deg, var(--linux-color), #FFD54F);
+            color: black;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .post-date {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        .post-title {
+            font-size: 1.2rem;
+            color: var(--text);
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .post-excerpt {
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .post-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .post-tag {
+            background: var(--surface-light);
+            color: var(--text-dim);
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+        }
+
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .post-author {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-dim);
+        }
+
+        .author-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .post-stats {
+            display: flex;
+            gap: 1rem;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* Top Posts Section */
+        .top-posts-section {
+            background: linear-gradient(135deg, var(--surface), var(--surface-light));
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 2px solid var(--warning);
+        }
+
+        .top-posts-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            color: var(--warning);
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .top-posts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .top-post {
+            background: var(--surface-lighter);
+            border-radius: 8px;
+            padding: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .top-post:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255, 193, 7, 0.3);
+        }
+
+        .top-post-rank {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            background: var(--warning);
+            color: black;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .top-post-title {
+            color: var(--text);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .top-post-points {
+            color: var(--success);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            background: var(--surface);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .page-btn {
+            background: var(--surface-light);
+            border: 2px solid var(--border);
+            color: var(--text);
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .page-btn:hover:not(:disabled) {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .page-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .page-dots {
+            color: var(--text-dim);
+            padding: 0 0.5rem;
+        }
+
+        .page-info {
+            color: var(--text-dim);
+            margin: 0 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Loading State */
+        .loading-skeleton {
+            background: linear-gradient(90deg, var(--surface) 25%, var(--surface-light) 50%, var(--surface) 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 8px;
+            height: 200px;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--surface);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .no-results-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .no-results-title {
+            color: var(--text);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .no-results-text {
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+        }
+
+        .no-results-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .no-results-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(33, 150, 243, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+            
+            .top-posts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .category-title {
+                font-size: 2rem;
+            }
+            
+            .posts-container.grid-view {
+                grid-template-columns: 1fr;
+            }
+            
+            .top-bar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .year-filter {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--surface);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            color: var(--text);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header role="banner">
+        <nav class="header-content" aria-label="Navegación principal">
+            <a href="/" class="logo" aria-label="Posteamelo - Página principal">
+                <div class="logo-icon" aria-hidden="true">P!</div>
+                <span>Posteamelo</span>
+            </a>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Inicio</a>
+        <span>›</span>
+        <a href="/categorias">Categorías</a>
+        <span>›</span>
+        <span>Linux</span>
+    </nav>
+
+    <!-- Category Header -->
+    <div class="category-header">
+        <div class="category-header-content">
+            <h1 class="category-title">
+                <div class="category-icon">🐧</div>
+                Linux
+            </h1>
+            <p class="category-description">
+                Tutoriales, guías, distribuciones y todo sobre el mundo del pingüino. 
+                Desde comandos básicos hasta configuraciones avanzadas del kernel.
+            </p>
+            <div class="category-stats">
+                <div class="stat">
+                    <span>📝</span>
+                    <span class="stat-value">3,847</span>
+                    <span>posts archivados</span>
+                </div>
+                <div class="stat">
+                    <span>👥</span>
+                    <span class="stat-value">892</span>
+                    <span>autores</span>
+                </div>
+                <div class="stat">
+                    <span>⭐</span>
+                    <span class="stat-value">2.4M</span>
+                    <span>puntos totales</span>
+                </div>
+                <div class="stat">
+                    <span>👁️</span>
+                    <span class="stat-value">18.5M</span>
+                    <span>vistas</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar Filters -->
+        <aside class="sidebar" role="complementary">
+            <!-- Search Filter -->
+            <div class="filter-section">
+                <h3>🔍 Buscar en Linux</h3>
+                <div class="search-filter">
+                    <input type="search" placeholder="Buscar posts..." id="categorySearch">
+                    <button onclick="searchInCategory()">🔍</button>
+                </div>
+            </div>
+
+            <!-- Year Filter -->
+            <div class="filter-section">
+                <h3>📅 Filtrar por Año</h3>
+                <div class="year-filter">
+                    <button class="year-btn" onclick="filterYear(2020)">2020</button>
+                    <button class="year-btn" onclick="filterYear(2019)">2019</button>
+                    <button class="year-btn" onclick="filterYear(2018)">2018</button>
+                    <button class="year-btn" onclick="filterYear(2017)">2017</button>
+                    <button class="year-btn" onclick="filterYear(2016)">2016</button>
+                    <button class="year-btn" onclick="filterYear(2015)">2015</button>
+                    <button class="year-btn" onclick="filterYear(2014)">2014</button>
+                    <button class="year-btn" onclick="filterYear(2013)">2013</button>
+                    <button class="year-btn" onclick="filterYear(2012)">2012</button>
+                    <button class="year-btn active" onclick="filterYear('all')">Todos</button>
+                </div>
+            </div>
+
+            <!-- Tag Filter -->
+            <div class="filter-section">
+                <h3>🏷️ Filtrar por Tags</h3>
+                <div class="tag-list">
+                    <button class="tag-filter" onclick="toggleTag('ubuntu')">
+                        Ubuntu <span class="tag-count">(542)</span>
+                    </button>
+                    <button class="tag-filter" onclick="toggleTag('debian')">
+                        Debian <span class="tag-count">(328)</span>
+                    </button>
+                    <button class="tag-filter" onclick="toggleTag('arch')">
+                        Arch <span class="tag-count">(275)</span>
+                    </button>
+                    <button class="tag-filter" onclick="toggleTag('terminal')">
+                        Terminal <span class="tag-count">(892)</span>
+                    </button>
+                    <button class="tag-filter" onclick="toggleTag('comandos')">
+                        Comandos <span class="tag-count">(756)</span>
+                    </button>
+                    <button class="tag-filter" onclick="toggleTag('servidor')">
+                        Servidor <span class="tag-count">(423)</span>
+                    </button>
+                    <button class="tag-filter" onclick="toggleTag('gaming')">
+                        Gaming <span class="tag-count">(189)</span>
+                    </button>
+                    <button class="tag-filter" onclick="toggleTag('kde')">
+                        KDE <span class="tag-count">(167)</span>
+                    </button>
+                    <button class="tag-filter" onclick="toggleTag('gnome')">
+                        GNOME <span class="tag-count">(234)</span>
+                    </button>
+                    <button class="tag-filter" onclick="toggleTag('tutorial')">
+                        Tutorial <span class="tag-count">(1.2k)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sort Options -->
+            <div class="filter-section">
+                <h3>📊 Ordenar por</h3>
+                <select class="sort-select" onchange="sortPosts(this.value)">
+                    <option value="relevance">Más Relevantes</option>
+                    <option value="points">Más Puntos</option>
+                    <option value="views">Más Vistas</option>
+                    <option value="comments">Más Comentados</option>
+                    <option value="newest">Más Recientes</option>
+                    <option value="oldest">Más Antiguos</option>
+                </select>
+            </div>
+
+            <!-- Points Range -->
+            <div class="filter-section">
+                <h3>⭐ Rango de Puntos</h3>
+                <div class="range-slider">
+                    <div class="range-inputs">
+                        <input type="number" placeholder="Min" value="0">
+                        <input type="number" placeholder="Max" value="10000">
+                    </div>
+                    <div class="slider">
+                        <div class="slider-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clear Filters -->
+            <button class="clear-filters" onclick="clearAllFilters()">
+                🗑️ Limpiar Filtros
+            </button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" role="main">
+            <!-- Top Posts Section -->
+            <section class="top-posts-section">
+                <div class="top-posts-header">
+                    🏆 Top Posts de Linux Este Mes
+                </div>
+                <div class="top-posts-grid">
+                    <div class="top-post">
+                        <span class="top-post-rank">1</span>
+                        <div class="top-post-title">Guía Definitiva: Arch Linux desde Cero</div>
+                        <div class="top-post-points">⭐ 8,542 puntos</div>
+                    </div>
+                    <div class="top-post">
+                        <span class="top-post-rank">2</span>
+                        <div class="top-post-title">100 Comandos Linux que Todo Usuario Debe Conocer</div>
+                        <div class="top-post-points">⭐ 7,231 puntos</div>
+                    </div>
+                    <div class="top-post">
+                        <span class="top-post-rank">3</span>
+                        <div class="top-post-title">Ubuntu vs Mint vs Pop!_OS: Comparativa 2020</div>
+                        <div class="top-post-points">⭐ 6,892 puntos</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="results-info">
+                    Mostrando <span class="results-count">1-20</span> de <span class="results-count">3,847</span> posts
+                </div>
+                <div class="view-options">
+                    <button class="view-btn active" onclick="setView('grid')" title="Vista cuadrícula">
+                        ⊞
+                    </button>
+                    <button class="view-btn" onclick="setView('list')" title="Vista lista">
+                        ☰
+                    </button>
+                </div>
+            </div>
+
+            <!-- Posts Grid -->
+            <div class="posts-container grid-view" id="postsContainer">
+                <!-- Pinned Post -->
+                <article class="post-card pinned">
+                    <span class="pinned-badge">📌 Fijado</span>
+                    <div class="post-header">
+                        <span class="post-type">MEGAPOST</span>
+                        <span class="post-date">15 Mar 2020</span>
+                    </div>
+                    <h2 class="post-title">[MEGAPOST] La Biblia de Linux: Todo lo que Necesitas Saber</h2>
+                    <p class="post-excerpt">
+                        La guía más completa sobre Linux en español. Desde la historia del kernel hasta configuraciones 
+                        avanzadas, pasando por todas las distribuciones importantes y miles de comandos útiles...
+                    </p>
+                    <div class="post-tags">
+                        <span class="post-tag">tutorial</span>
+                        <span class="post-tag">megapost</span>
+                        <span class="post-tag">kernel</span>
+                        <span class="post-tag">comandos</span>
+                    </div>
+                    <div class="post-meta">
+                        <div class="post-author">
+                            <div class="author-avatar">TL</div>
+                            <span>@TuxLover</span>
+                        </div>
+                        <div class="post-stats">
+                            <span class="stat-item">⭐ 15.2k</span>
+                            <span class="stat-item">💬 1.8k</span>
+                            <span class="stat-item">👁️ 285k</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Regular Posts -->
+                <article class="post-card">
+                    <div class="post-header">
+                        <span class="post-type">TUTORIAL</span>
+                        <span class="post-date">8 Nov 2024</span>
+                    </div>
+                    <h2 class="post-title">Cómo Instalar Steam y Jugar en Linux sin Problemas</h2>
+                    <p class="post-excerpt">
+                        Guía completa para configurar Steam, Proton y Wine. Incluye solución a los problemas más comunes 
+                        y optimizaciones para mejorar el rendimiento en juegos AAA...
+                    </p>
+                    <div class="post-tags">
+                        <span class="post-tag">gaming</span>
+                        <span class="post-tag">steam</span>
+                        <span class="post-tag">proton</span>
+                    </div>
+                    <div class="post-meta">
+                        <div class="post-author">
+                            <div class="author-avatar">GL</div>
+                            <span>@GamerLinux</span>
+                        </div>
+                        <div class="post-stats">
+                            <span class="stat-item">⭐ 3.4k</span>
+                            <span class="stat-item">💬 234</span>
+                            <span class="stat-item">👁️ 45k</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-header">
+                        <span class="post-type">GUÍA</span>
+                        <span class="post-date">5 Nov 2024</span>
+                    </div>
+                    <h2 class="post-title">Pop!_OS 22.04: La Distro Perfecta para Programadores</h2>
+                    <p class="post-excerpt">
+                        Análisis completo de Pop!_OS y por qué es ideal para desarrollo. Configuración del entorno, 
+                        herramientas esenciales y personalización del escritorio COSMIC...
+                    </p>
+                    <div class="post-tags">
+                        <span class="post-tag">pop-os</span>
+                        <span class="post-tag">programacion</span>
+                        <span class="post-tag">cosmic</span>
+                    </div>
+                    <div class="post-meta">
+                        <div class="post-author">
+                            <div class="author-avatar">DC</div>
+                            <span>@DevCoder</span>
+                        </div>
+                        <div class="post-stats">
+                            <span class="stat-item">⭐ 2.8k</span>
+                            <span class="stat-item">💬 156</span>
+                            <span class="stat-item">👁️ 28k</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-header">
+                        <span class="post-type">TUTORIAL</span>
+                        <span class="post-date">2 Nov 2024</span>
+                    </div>
+                    <h2 class="post-title">Terminal Zsh + Oh My Zsh: Personalización Extrema</h2>
+                    <p class="post-excerpt">
+                        Transforma tu terminal en una herramienta poderosa y hermosa. Instalación, temas, plugins 
+                        y configuraciones avanzadas para maximizar tu productividad...
+                    </p>
+                    <div class="post-tags">
+                        <span class="post-tag">terminal</span>
+                        <span class="post-tag">zsh</span>
+                        <span class="post-tag">customization</span>
+                    </div>
+                    <div class="post-meta">
+                        <div class="post-author">
+                            <div class="author-avatar">TH</div>
+                            <span>@TerminalHacker</span>
+                        </div>
+                        <div class="post-stats">
+                            <span class="stat-item">⭐ 4.1k</span>
+                            <span class="stat-item">💬 312</span>
+                            <span class="stat-item">👁️ 67k</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-header">
+                        <span class="post-type">PROBLEMA</span>
+                        <span class="post-date">30 Oct 2024</span>
+                    </div>
+                    <h2 class="post-title">[SOLUCIONADO] WiFi No Funciona en Ubuntu 22.04</h2>
+                    <p class="post-excerpt">
+                        Solución definitiva para problemas de WiFi en Ubuntu. Drivers, configuración manual y scripts 
+                        para detectar y resolver automáticamente los problemas más comunes...
+                    </p>
+                    <div class="post-tags">
+                        <span class="post-tag">ubuntu</span>
+                        <span class="post-tag">wifi</span>
+                        <span class="post-tag">drivers</span>
+                    </div>
+                    <div class="post-meta">
+                        <div class="post-author">
+                            <div class="author-avatar">NF</div>
+                            <span>@NetworkFixer</span>
+                        </div>
+                        <div class="post-stats">
+                            <span class="stat-item">⭐ 5.6k</span>
+                            <span class="stat-item">💬 892</span>
+                            <span class="stat-item">👁️ 124k</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-header">
+                        <span class="post-type">COMPARATIVA</span>
+                        <span class="post-date">28 Oct 2024</span>
+                    </div>
+                    <h2 class="post-title">KDE Plasma vs GNOME 44: ¿Cuál es Mejor en 2024?</h2>
+                    <p class="post-excerpt">
+                        Comparación exhaustiva entre los dos entornos de escritorio más populares. Rendimiento, 
+                        personalización, aplicaciones y consumo de recursos analizados en detalle...
+                    </p>
+                    <div class="post-tags">
+                        <span class="post-tag">kde</span>
+                        <span class="post-tag">gnome</span>
+                        <span class="post-tag">desktop</span>
+                    </div>
+                    <div class="post-meta">
+                        <div class="post-author">
+                            <div class="author-avatar">DE</div>
+                            <span>@DesktopExpert</span>
+                        </div>
+                        <div class="post-stats">
+                            <span class="stat-item">⭐ 3.9k</span>
+                            <span class="stat-item">💬 567</span>
+                            <span class="stat-item">👁️ 89k</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Pagination -->
+            <nav class="pagination" aria-label="Paginación">
+                <button class="page-btn" onclick="goToPage('prev')" disabled>
+                    ←
+                </button>
+                <button class="page-btn active" onclick="goToPage(1)">1</button>
+                <button class="page-btn" onclick="goToPage(2)">2</button>
+                <button class="page-btn" onclick="goToPage(3)">3</button>
+                <button class="page-btn" onclick="goToPage(4)">4</button>
+                <button class="page-btn" onclick="goToPage(5)">5</button>
+                <span class="page-dots">...</span>
+                <button class="page-btn" onclick="goToPage(50)">50</button>
+                <button class="page-btn" onclick="goToPage(100)">100</button>
+                <button class="page-btn" onclick="goToPage(193)">193</button>
+                <button class="page-btn" onclick="goToPage('next')">
+                    →
+                </button>
+                <span class="page-info">Página 1 de 193</span>
+            </nav>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Filter state
+        let filters = {
+            search: '',
+            year: 'all',
+            tags: [],
+            sort: 'relevance',
+            pointsMin: 0,
+            pointsMax: 10000,
+            page: 1,
+            view: 'grid'
+        };
+
+        // Search in category
+        function searchInCategory() {
+            const searchTerm = document.getElementById('categorySearch').value;
+            filters.search = searchTerm;
+            applyFilters();
+            showToast(`Buscando: "${searchTerm}" en Linux`);
+        }
+
+        // Filter by year
+        function filterYear(year) {
+            // Update active state
+            document.querySelectorAll('.year-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            filters.year = year;
+            applyFilters();
+            showToast(`Filtrando posts del ${year === 'all' ? 'todos los años' : year}`);
+        }
+
+        // Toggle tag filter
+        function toggleTag(tag) {
+            const btn = event.target.closest('.tag-filter');
+            btn.classList.toggle('active');
+            
+            if (filters.tags.includes(tag)) {
+                filters.tags = filters.tags.filter(t => t !== tag);
+            } else {
+                filters.tags.push(tag);
+            }
+            
+            applyFilters();
+        }
+
+        // Sort posts
+        function sortPosts(sortBy) {
+            filters.sort = sortBy;
+            applyFilters();
+            showToast(`Ordenando por: ${event.target.selectedOptions[0].text}`);
+        }
+
+        // Set view mode
+        function setView(view) {
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            const container = document.getElementById('postsContainer');
+            container.className = `posts-container ${view}-view`;
+            filters.view = view;
+            
+            showToast(`Vista cambiada a: ${view === 'grid' ? 'Cuadrícula' : 'Lista'}`);
+        }
+
+        // Go to page
+        function goToPage(page) {
+            if (page === 'prev') {
+                if (filters.page > 1) filters.page--;
+            } else if (page === 'next') {
+                filters.page++;
+            } else {
+                filters.page = page;
+            }
+            
+            // Update pagination UI
+            updatePagination();
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Load new posts (simulated)
+            showToast(`Cargando página ${filters.page}...`);
+            
+            // Simulate loading
+            const container = document.getElementById('postsContainer');
+            container.style.opacity = '0.5';
+            setTimeout(() => {
+                container.style.opacity = '1';
+            }, 500);
+        }
+
+        // Update pagination UI
+        function updatePagination() {
+            document.querySelectorAll('.page-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent == filters.page) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Update page info
+            document.querySelector('.page-info').textContent = `Página ${filters.page} de 193`;
+            
+            // Update results info
+            const start = (filters.page - 1) * 20 + 1;
+            const end = Math.min(filters.page * 20, 3847);
+            document.querySelector('.results-info').innerHTML = 
+                `Mostrando <span class="results-count">${start}-${end}</span> de <span class="results-count">3,847</span> posts`;
+        }
+
+        // Clear all filters
+        function clearAllFilters() {
+            // Reset all filter states
+            filters = {
+                search: '',
+                year: 'all',
+                tags: [],
+                sort: 'relevance',
+                pointsMin: 0,
+                pointsMax: 10000,
+                page: 1,
+                view: filters.view
+            };
+            
+            // Reset UI
+            document.getElementById('categorySearch').value = '';
+            document.querySelectorAll('.year-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent === 'Todos') btn.classList.add('active');
+            });
+            document.querySelectorAll('.tag-filter').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector('.sort-select').value = 'relevance';
+            
+            applyFilters();
+            showToast('Todos los filtros han sido limpiados');
+        }
+
+        // Apply filters (simulated)
+        function applyFilters() {
+            // This would normally make an API call
+            console.log('Applying filters:', filters);
+            
+            // Simulate loading
+            const container = document.getElementById('postsContainer');
+            container.innerHTML = '<div class="loading-skeleton"></div>'.repeat(6);
+            
+            setTimeout(() => {
+                // Restore content (in real app, this would be new filtered content)
+                location.reload();
+            }, 1000);
+        }
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Handle enter key in search
+        document.getElementById('categorySearch').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                searchInCategory();
+            }
+        });
+
+        // Initialize tooltips
+        document.querySelectorAll('[title]').forEach(el => {
+            el.addEventListener('mouseenter', (e) => {
+                // Could implement custom tooltip here
+            });
+        });
+
+        // Top post click handlers
+        document.querySelectorAll('.top-post').forEach(post => {
+            post.addEventListener('click', () => {
+                showToast('Abriendo post top...');
+                // Navigate to post
+            });
+        });
+
+        // Post card click handlers
+        document.querySelectorAll('.post-card').forEach(card => {
+            card.addEventListener('click', () => {
+                showToast('Abriendo post...');
+                // Navigate to post
+            });
+        });
+    </script>
+</body>
+</html>

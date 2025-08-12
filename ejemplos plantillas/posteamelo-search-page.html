@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar en Posteamelo - Archivo de Taringa!</title>
+    <meta name="description" content="Busca entre millones de posts, usuarios y comentarios archivados de Taringa. Búsqueda avanzada con filtros por fecha, categoría, puntos y más.">
+    <meta name="keywords" content="buscar, search, taringa, posts, usuarios, comentarios, archivo">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2196F3;
+            --primary-dark: #1976D2;
+            --secondary: #FF5722;
+            --accent: #4CAF50;
+            --background: #0f0f0f;
+            --surface: #1a1a1a;
+            --surface-light: #252525;
+            --surface-lighter: #2f2f2f;
+            --text: #e0e0e0;
+            --text-dim: #999;
+            --border: #333;
+            --success: #4CAF50;
+            --warning: #FFC107;
+            --danger: #f44336;
+            --info: #00BCD4;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(33, 150, 243, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255, 87, 34, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            animation: drift 20s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-20px, -20px) scale(1.1); }
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--surface) 0%, var(--surface-light) 100%);
+            border-bottom: 2px solid var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 20px rgba(33, 150, 243, 0.5);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Search Hero Section */
+        .search-hero {
+            background: linear-gradient(135deg, var(--surface) 0%, var(--surface-light) 100%);
+            padding: 3rem 0;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .search-hero::before {
+            content: '🔍';
+            position: absolute;
+            right: 10%;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 150px;
+            opacity: 0.05;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(-50%) rotate(0deg); }
+            50% { transform: translateY(-50%) rotate(10deg); }
+        }
+
+        .search-hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .search-title {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-align: center;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        .search-subtitle {
+            text-align: center;
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+        }
+
+        /* Main Search Bar */
+        .main-search {
+            background: var(--surface);
+            border-radius: 50px;
+            padding: 0.5rem;
+            display: flex;
+            gap: 0.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .main-search:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 10px 40px rgba(33, 150, 243, 0.3);
+        }
+
+        .search-type-selector {
+            display: flex;
+            gap: 0.3rem;
+            padding: 0 0.5rem;
+        }
+
+        .search-type-btn {
+            background: transparent;
+            color: var(--text-dim);
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .search-type-btn:hover {
+            background: var(--surface-light);
+        }
+
+        .search-type-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .search-input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: transparent;
+            border: none;
+            color: var(--text);
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-dim);
+        }
+
+        .search-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-top: 0.5rem;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .search-suggestions.active {
+            display: block;
+        }
+
+        .suggestion-item {
+            padding: 0.8rem 1rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .suggestion-item:hover {
+            background: var(--surface-light);
+        }
+
+        .suggestion-icon {
+            width: 30px;
+            height: 30px;
+            background: var(--surface-lighter);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .suggestion-text {
+            flex: 1;
+        }
+
+        .suggestion-highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .suggestion-meta {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 0 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(33, 150, 243, 0.4);
+        }
+
+        /* Quick Filters */
+        .quick-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .quick-filter {
+            background: var(--surface);
+            color: var(--text-dim);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .quick-filter:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Search Stats */
+        .search-stats {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+        }
+
+        /* Advanced Filters Sidebar */
+        .filters-sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .filter-section {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .filter-title {
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+            cursor: pointer;
+        }
+
+        .filter-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border);
+            border-radius: 4px;
+            background: var(--surface-light);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .filter-checkbox.checked {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .filter-checkbox.checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+        }
+
+        .filter-label {
+            color: var(--text);
+            flex: 1;
+        }
+
+        .filter-count {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        .date-range {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .date-input {
+            width: 100%;
+            padding: 0.6rem;
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text);
+        }
+
+        .points-range {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .range-input {
+            flex: 1;
+            padding: 0.6rem;
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text);
+        }
+
+        .apply-filters-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .apply-filters-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(33, 150, 243, 0.4);
+        }
+
+        .clear-filters-btn {
+            width: 100%;
+            background: var(--surface-light);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .clear-filters-btn:hover {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        /* Search Results */
+        .search-results {
+            min-height: 500px;
+        }
+
+        .results-header {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border);
+        }
+
+        .results-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .results-count {
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+
+        .results-count strong {
+            color: var(--primary);
+        }
+
+        .search-time {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .results-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .sort-dropdown {
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        .view-btn {
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            width: 35px;
+            height: 35px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .view-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .view-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* Result Tabs */
+        .result-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0;
+        }
+
+        .result-tab {
+            background: transparent;
+            color: var(--text-dim);
+            border: none;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .result-tab:hover {
+            color: var(--text);
+        }
+
+        .result-tab.active {
+            color: var(--primary);
+        }
+
+        .result-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .tab-badge {
+            background: var(--surface-light);
+            padding: 0.2rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+        }
+
+        .result-tab.active .tab-badge {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Results List */
+        .results-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        /* Post Result Card */
+        .result-card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .result-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(33, 150, 243, 0.2);
+            border-color: var(--primary);
+        }
+
+        .result-type-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--primary);
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .result-header {
+            margin-bottom: 0.8rem;
+        }
+
+        .result-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: block;
+        }
+
+        .result-title:hover {
+            text-decoration: underline;
+        }
+
+        .result-url {
+            color: var(--success);
+            font-size: 0.9rem;
+        }
+
+        .result-snippet {
+            color: var(--text);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .search-highlight {
+            background: rgba(255, 193, 7, 0.3);
+            color: var(--warning);
+            padding: 0.1rem 0.2rem;
+            border-radius: 2px;
+            font-weight: 600;
+        }
+
+        .result-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* User Result Card */
+        .user-result {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+
+        .user-bio {
+            color: var(--text);
+            margin-bottom: 0.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .user-stats {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .user-stat {
+            color: var(--text-dim);
+        }
+
+        .user-stat strong {
+            color: var(--text);
+        }
+
+        /* Comment Result Card */
+        .comment-result {
+            border-left: 3px solid var(--primary);
+            padding-left: 1rem;
+        }
+
+        .comment-context {
+            background: var(--surface-light);
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        .comment-context a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .comment-context a:hover {
+            text-decoration: underline;
+        }
+
+        /* Related Searches */
+        .related-searches {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .related-title {
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .related-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .related-tag {
+            background: var(--surface-light);
+            color: var(--text);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .related-tag:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            background: var(--surface);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .page-btn {
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .page-btn:hover:not(:disabled) {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .page-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--surface);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .no-results-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .no-results-title {
+            color: var(--text);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .no-results-text {
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+        }
+
+        .no-results-suggestions {
+            text-align: left;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .no-results-suggestions h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .no-results-suggestions ul {
+            list-style: none;
+            color: var(--text-dim);
+        }
+
+        .no-results-suggestions li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .no-results-suggestions li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+
+        /* Loading State */
+        .loading-skeleton {
+            background: linear-gradient(90deg, var(--surface) 25%, var(--surface-light) 50%, var(--surface) 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 8px;
+            height: 150px;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters-sidebar {
+                position: static;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .search-title {
+                font-size: 1.8rem;
+            }
+            
+            .search-type-selector {
+                overflow-x: auto;
+            }
+            
+            .search-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .results-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .user-result {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--surface);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            color: var(--text);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header role="banner">
+        <nav class="header-content" aria-label="Navegación principal">
+            <a href="/" class="logo" aria-label="Posteamelo - Página principal">
+                <div class="logo-icon" aria-hidden="true">P!</div>
+                <span>Posteamelo</span>
+            </a>
+        </nav>
+    </header>
+
+    <!-- Search Hero Section -->
+    <section class="search-hero">
+        <div class="search-hero-content">
+            <h1 class="search-title">🔍 Busca en el Archivo de Taringa!</h1>
+            <p class="search-subtitle">4.5 millones de posts • 892k usuarios • 45 millones de comentarios</p>
+            
+            <!-- Main Search Bar -->
+            <div class="main-search">
+                <div class="search-type-selector">
+                    <button class="search-type-btn active" onclick="setSearchType('all')">Todo</button>
+                    <button class="search-type-btn" onclick="setSearchType('posts')">Posts</button>
+                    <button class="search-type-btn" onclick="setSearchType('users')">Usuarios</button>
+                    <button class="search-type-btn" onclick="setSearchType('comments')">Comentarios</button>
+                </div>
+                
+                <div class="search-input-wrapper">
+                    <input type="search" 
+                           class="search-input" 
+                           placeholder="Buscar posts, usuarios, comentarios..." 
+                           id="mainSearchInput"
+                           onkeyup="showSuggestions()"
+                           value="tutorial linux">
+                    
+                    <!-- Search Suggestions Dropdown -->
+                    <div class="search-suggestions" id="searchSuggestions">
+                        <div class="suggestion-item">
+                            <div class="suggestion-icon">🔍</div>
+                            <div class="suggestion-text">
+                                <span class="suggestion-highlight">tutorial linux</span> ubuntu
+                                <div class="suggestion-meta">~1,234 resultados</div>
+                            </div>
+                        </div>
+                        <div class="suggestion-item">
+                            <div class="suggestion-icon">📝</div>
+                            <div class="suggestion-text">
+                                <span class="suggestion-highlight">tutorial linux</span> comandos
+                                <div class="suggestion-meta">Post popular</div>
+                            </div>
+                        </div>
+                        <div class="suggestion-item">
+                            <div class="suggestion-icon">👤</div>
+                            <div class="suggestion-text">
+                                @<span class="suggestion-highlight">TutorialLinux</span>Master
+                                <div class="suggestion-meta">Usuario • 45.2k puntos</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="search-btn" onclick="performSearch()">
+                    <span>🔍</span>
+                    <span>Buscar</span>
+                </button>
+            </div>
+            
+            <!-- Quick Filters -->
+            <div class="quick-filters">
+                <button class="quick-filter" onclick="quickSearch('megapost')">📚 Megaposts</button>
+                <button class="quick-filter" onclick="quickSearch('tutorial')">🎓 Tutoriales</button>
+                <button class="quick-filter" onclick="quickSearch('humor')">😂 Humor</button>
+                <button class="quick-filter" onclick="quickSearch('gaming')">🎮 Gaming</button>
+                <button class="quick-filter" onclick="quickSearch('linux')">🐧 Linux</button>
+                <button class="quick-filter" onclick="quickSearch('programacion')">💻 Programación</button>
+                <button class="quick-filter" onclick="quickSearch('top posts')">🏆 Top Posts</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Stats -->
+    <div class="search-stats">
+        <div class="stat-card">
+            <span class="stat-number">45.2M</span>
+            <span class="stat-label">Búsquedas Totales</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">892</span>
+            <span class="stat-label">Búsquedas Hoy</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">0.3s</span>
+            <span class="stat-label">Tiempo Promedio</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">99.9%</span>
+            <span class="stat-label">Disponibilidad</span>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Advanced Filters Sidebar -->
+        <aside class="filters-sidebar">
+            <!-- Content Type Filter -->
+            <div class="filter-section">
+                <h3 class="filter-title">📁 Tipo de Contenido</h3>
+                <div class="filter-option" onclick="toggleFilter(this)">
+                    <div class="filter-checkbox checked"></div>
+                    <span class="filter-label">Posts</span>
+                    <span class="filter-count">(3,421)</span>
+                </div>
+                <div class="filter-option" onclick="toggleFilter(this)">
+                    <div class="filter-checkbox checked"></div>
+                    <span class="filter-label">Comentarios</span>
+                    <span class="filter-count">(8,765)</span>
+                </div>
+                <div class="filter-option" onclick="toggleFilter(this)">
+                    <div class="filter-checkbox"></div>
+                    <span class="filter-label">Usuarios</span>
+                    <span class="filter-count">(234)</span>
+                </div>
+                <div class="filter-option" onclick="toggleFilter(this)">
+                    <div class="filter-checkbox"></div>
+                    <span class="filter-label">Shouts</span>
+                    <span class="filter-count">(1,892)</span>
+                </div>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="filter-section">
+                <h3 class="filter-title">🏷️ Categorías</h3>
+                <div class="filter-option" onclick="toggleFilter(this)">
+                    <div class="filter-checkbox checked"></div>
+                    <span class="filter-label">Linux</span>
+                    <span class="filter-count">(892)</span>
+                </div>
+                <div class="filter-option" onclick="toggleFilter(this)">
+                    <div class="filter-checkbox"></div>
+                    <span class="filter-label">Tecnología</span>
+                    <span class="filter-count">(1,234)</span>
+                </div>
+                <div class="filter-option" onclick="toggleFilter(this)">
+                    <div class="filter-checkbox"></div>
+                    <span class="filter-label">Programación</span>
+                    <span class="filter-count">(567)</span>
+                </div>
+                <div class="filter-option" onclick="toggleFilter(this)">
+                    <div class="filter-checkbox"></div>
+                    <span class="filter-label">Gaming</span>
+                    <span class="filter-count">(423)</span>
+                </div>
+                <div class="filter-option" onclick="toggleFilter(this)">
+                    <div class="filter-checkbox"></div>
+                    <span class="filter-label">Humor</span>
+                    <span class="filter-count">(789)</span>
+                </div>
+            </div>
+
+            <!-- Date Range Filter -->
+            <div class="filter-section">
+                <h3 class="filter-title">📅 Rango de Fecha</h3>
+                <div class="date-range">
+                    <input type="date" class="date-input" placeholder="Desde">
+                    <input type="date" class="date-input" placeholder="Hasta">
+                </div>
+            </div>
+
+            <!-- Points Range Filter -->
+            <div class="filter-section">
+                <h3 class="filter-title">⭐ Rango de Puntos</h3>
+                <div class="points-range">
+                    <input type="number" class="range-input" placeholder="Min" value="0">
+                    <span>-</span>
+                    <input type="number" class="range-input" placeholder="Max" value="10000">
+                </div>
+            </div>
+
+            <!-- Apply/Clear Buttons -->
+            <div class="filter-section">
+                <button class="apply-filters-btn" onclick="applyFilters()">
+                    Aplicar Filtros
+                </button>
+                <button class="clear-filters-btn" onclick="clearFilters()">
+                    Limpiar Filtros
+                </button>
+            </div>
+        </aside>
+
+        <!-- Search Results -->
+        <main class="search-results">
+            <!-- Results Header -->
+            <div class="results-header">
+                <div class="results-info">
+                    <span class="results-count">
+                        Encontrados <strong>12,421</strong> resultados para "<strong>tutorial linux</strong>"
+                    </span>
+                    <span class="search-time">(0.28 segundos)</span>
+                </div>
+                
+                <div class="results-actions">
+                    <select class="sort-dropdown" onchange="sortResults(this.value)">
+                        <option value="relevance">Más Relevantes</option>
+                        <option value="newest">Más Recientes</option>
+                        <option value="oldest">Más Antiguos</option>
+                        <option value="points">Más Puntos</option>
+                        <option value="comments">Más Comentados</option>
+                    </select>
+                    
+                    <div class="view-toggle">
+                        <button class="view-btn active" onclick="setView('list')" title="Vista lista">☰</button>
+                        <button class="view-btn" onclick="setView('grid')" title="Vista cuadrícula">⊞</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result Tabs -->
+            <div class="result-tabs">
+                <button class="result-tab active" onclick="showResultType('all')">
+                    Todos
+                    <span class="tab-badge">12.4k</span>
+                </button>
+                <button class="result-tab" onclick="showResultType('posts')">
+                    Posts
+                    <span class="tab-badge">3.4k</span>
+                </button>
+                <button class="result-tab" onclick="showResultType('users')">
+                    Usuarios
+                    <span class="tab-badge">234</span>
+                </button>
+                <button class="result-tab" onclick="showResultType('comments')">
+                    Comentarios
+                    <span class="tab-badge">8.7k</span>
+                </button>
+            </div>
+
+            <!-- Results List -->
+            <div class="results-list">
+                <!-- Post Result -->
+                <article class="result-card">
+                    <span class="result-type-badge">POST</span>
+                    <div class="result-header">
+                        <a href="#" class="result-title">
+                            [MEGAPOST] Tutorial Completo de Linux para Principiantes - Todo lo que Necesitas Saber
+                        </a>
+                        <div class="result-url">posteamelo.com/post/tutorial-linux-principiantes</div>
+                    </div>
+                    <div class="result-snippet">
+                        Este <span class="search-highlight">tutorial</span> de <span class="search-highlight">Linux</span> 
+                        cubre todo lo que necesitas saber para empezar con el pingüino. Desde la instalación de Ubuntu 
+                        hasta comandos avanzados del terminal, configuración del sistema, instalación de software...
+                    </div>
+                    <div class="result-meta">
+                        <span class="meta-item">👤 @LinuxMaster</span>
+                        <span class="meta-item">📅 15 Mar 2020</span>
+                        <span class="meta-item">⭐ 15.2k puntos</span>
+                        <span class="meta-item">💬 892 comentarios</span>
+                        <span class="meta-item">👁️ 125k vistas</span>
+                        <span class="meta-item">🏷️ Linux, Tutorial, Ubuntu</span>
+                    </div>
+                </article>
+
+                <!-- User Result -->
+                <article class="result-card user-result">
+                    <div class="user-avatar">TL</div>
+                    <div class="user-info">
+                        <h3 class="user-name">@TutorialLinuxPro</h3>
+                        <p class="user-bio">
+                            Experto en <span class="search-highlight">Linux</span> y creador de 
+                            <span class="search-highlight">tutoriales</span>. 10 años compartiendo conocimiento 
+                            sobre software libre y código abierto con la comunidad...
+                        </p>
+                        <div class="user-stats">
+                            <span class="user-stat"><strong>342</strong> posts</span>
+                            <span class="user-stat"><strong>89.5k</strong> puntos</span>
+                            <span class="user-stat"><strong>2.3k</strong> seguidores</span>
+                            <span class="user-stat">Miembro desde <strong>2010</strong></span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Comment Result -->
+                <article class="result-card comment-result">
+                    <div class="comment-context">
+                        Comentario en: <a href="#">"Guía de instalación de Arch Linux"</a> por @ArchMaster
+                    </div>
+                    <div class="result-header">
+                        <div class="result-title">@PowerUser</div>
+                    </div>
+                    <div class="result-snippet">
+                        Excelente <span class="search-highlight">tutorial</span>! Solo agregaría que en 
+                        <span class="search-highlight">Linux</span> Mint 20 hay que modificar el archivo 
+                        /etc/apt/sources.list para agregar los repositorios adicionales. También recomiendo 
+                        usar timeshift para hacer backups del sistema...
+                    </div>
+                    <div class="result-meta">
+                        <span class="meta-item">📅 10 Feb 2020</span>
+                        <span class="meta-item">👍 234 votos</span>
+                        <span class="meta-item">💬 12 respuestas</span>
+                    </div>
+                </article>
+
+                <!-- More Post Results -->
+                <article class="result-card">
+                    <span class="result-type-badge">TUTORIAL</span>
+                    <div class="result-header">
+                        <a href="#" class="result-title">
+                            100 Comandos de Linux que Todo Usuario Debe Conocer [Con Ejemplos]
+                        </a>
+                        <div class="result-url">posteamelo.com/post/100-comandos-linux</div>
+                    </div>
+                    <div class="result-snippet">
+                        Lista completa de comandos esenciales de <span class="search-highlight">Linux</span> con 
+                        ejemplos prácticos. Este <span class="search-highlight">tutorial</span> incluye desde 
+                        comandos básicos como ls, cd, mkdir hasta comandos avanzados de administración del sistema...
+                    </div>
+                    <div class="result-meta">
+                        <span class="meta-item">👤 @CommandMaster</span>
+                        <span class="meta-item">📅 5 Mar 2020</span>
+                        <span class="meta-item">⭐ 8.7k puntos</span>
+                        <span class="meta-item">💬 456 comentarios</span>
+                        <span class="meta-item">👁️ 67k vistas</span>
+                    </div>
+                </article>
+
+                <article class="result-card">
+                    <span class="result-type-badge">GUÍA</span>
+                    <div class="result-header">
+                        <a href="#" class="result-title">
+                            Tutorial: Cómo Instalar Steam y Jugar en Linux sin Problemas
+                        </a>
+                        <div class="result-url">posteamelo.com/post/steam-linux-gaming</div>
+                    </div>
+                    <div class="result-snippet">
+                        Guía paso a paso para configurar Steam en <span class="search-highlight">Linux</span>. 
+                        Este <span class="search-highlight">tutorial</span> te enseña cómo instalar Steam, 
+                        configurar Proton, solucionar problemas comunes y optimizar el rendimiento...
+                    </div>
+                    <div class="result-meta">
+                        <span class="meta-item">👤 @GamerLinux</span>
+                        <span class="meta-item">📅 28 Feb 2020</span>
+                        <span class="meta-item">⭐ 5.4k puntos</span>
+                        <span class="meta-item">💬 312 comentarios</span>
+                        <span class="meta-item">👁️ 45k vistas</span>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Related Searches -->
+            <div class="related-searches">
+                <h3 class="related-title">🔗 Búsquedas Relacionadas</h3>
+                <div class="related-tags">
+                    <a href="#" class="related-tag">tutorial linux ubuntu</a>
+                    <a href="#" class="related-tag">linux comandos básicos</a>
+                    <a href="#" class="related-tag">instalar linux desde cero</a>
+                    <a href="#" class="related-tag">linux vs windows</a>
+                    <a href="#" class="related-tag">mejores distros linux 2020</a>
+                    <a href="#" class="related-tag">linux para programadores</a>
+                    <a href="#" class="related-tag">terminal linux tutorial</a>
+                    <a href="#" class="related-tag">linux mint vs ubuntu</a>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <nav class="pagination" aria-label="Paginación de resultados">
+                <button class="page-btn" onclick="goToPage('prev')" disabled>←</button>
+                <button class="page-btn active" onclick="goToPage(1)">1</button>
+                <button class="page-btn" onclick="goToPage(2)">2</button>
+                <button class="page-btn" onclick="goToPage(3)">3</button>
+                <button class="page-btn" onclick="goToPage(4)">4</button>
+                <button class="page-btn" onclick="goToPage(5)">5</button>
+                <span style="color: var(--text-dim);">...</span>
+                <button class="page-btn" onclick="goToPage(621)">621</button>
+                <button class="page-btn" onclick="goToPage('next')">→</button>
+            </nav>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Search type selection
+        function setSearchType(type) {
+            document.querySelectorAll('.search-type-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update placeholder
+            const input = document.getElementById('mainSearchInput');
+            const placeholders = {
+                'all': 'Buscar posts, usuarios, comentarios...',
+                'posts': 'Buscar posts...',
+                'users': 'Buscar usuarios...',
+                'comments': 'Buscar en comentarios...'
+            };
+            input.placeholder = placeholders[type];
+            
+            showToast(`Buscando en: ${type === 'all' ? 'Todo' : type}`);
+        }
+
+        // Show search suggestions
+        function showSuggestions() {
+            const input = document.getElementById('mainSearchInput');
+            const suggestions = document.getElementById('searchSuggestions');
+            
+            if (input.value.length > 2) {
+                suggestions.classList.add('active');
+            } else {
+                suggestions.classList.remove('active');
+            }
+        }
+
+        // Hide suggestions when clicking outside
+        document.addEventListener('click', (e) => {
+            const suggestions = document.getElementById('searchSuggestions');
+            const input = document.getElementById('mainSearchInput');
+            
+            if (!input.contains(e.target) && !suggestions.contains(e.target)) {
+                suggestions.classList.remove('active');
+            }
+        });
+
+        // Perform search
+        function performSearch() {
+            const query = document.getElementById('mainSearchInput').value;
+            if (query) {
+                showToast(`Buscando: "${query}"...`);
+                // Simulate search
+                document.querySelector('.results-count').innerHTML = 
+                    `Encontrados <strong>12,421</strong> resultados para "<strong>${query}</strong>"`;
+            }
+        }
+
+        // Quick search
+        function quickSearch(term) {
+            document.getElementById('mainSearchInput').value = term;
+            performSearch();
+        }
+
+        // Toggle filter
+        function toggleFilter(element) {
+            const checkbox = element.querySelector('.filter-checkbox');
+            checkbox.classList.toggle('checked');
+            
+            const label = element.querySelector('.filter-label').textContent;
+            if (checkbox.classList.contains('checked')) {
+                showToast(`Filtro añadido: ${label}`);
+            } else {
+                showToast(`Filtro removido: ${label}`);
+            }
+        }
+
+        // Apply filters
+        function applyFilters() {
+            showToast('Aplicando filtros...');
+            // Simulate loading
+            const resultsList = document.querySelector('.results-list');
+            resultsList.style.opacity = '0.5';
+            setTimeout(() => {
+                resultsList.style.opacity = '1';
+            }, 500);
+        }
+
+        // Clear filters
+        function clearFilters() {
+            document.querySelectorAll('.filter-checkbox').forEach(checkbox => {
+                checkbox.classList.remove('checked');
+            });
+            document.querySelectorAll('.date-input, .range-input').forEach(input => {
+                input.value = '';
+            });
+            showToast('Filtros limpiados');
+        }
+
+        // Show result type
+        function showResultType(type) {
+            document.querySelectorAll('.result-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            showToast(`Mostrando: ${type === 'all' ? 'Todos los resultados' : type}`);
+            
+            // Simulate filtering results
+            const resultsList = document.querySelector('.results-list');
+            resultsList.style.opacity = '0.5';
+            setTimeout(() => {
+                resultsList.style.opacity = '1';
+            }, 300);
+        }
+
+        // Sort results
+        function sortResults(sortBy) {
+            showToast(`Ordenando por: ${event.target.selectedOptions[0].text}`);
+            // Simulate sorting
+            const resultsList = document.querySelector('.results-list');
+            resultsList.style.opacity = '0.5';
+            setTimeout(() => {
+                resultsList.style.opacity = '1';
+            }, 300);
+        }
+
+        // Set view mode
+        function setView(view) {
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            showToast(`Vista cambiada a: ${view === 'grid' ? 'Cuadrícula' : 'Lista'}`);
+        }
+
+        // Go to page
+        function goToPage(page) {
+            if (page === 'prev' || page === 'next') {
+                if (page === 'prev') return; // Already on first page
+            }
+            
+            document.querySelectorAll('.page-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent == page) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            showToast(`Página ${page} cargando...`);
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Handle Enter key in search
+        document.getElementById('mainSearchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        // Initialize
+        window.addEventListener('load', () => {
+            // Auto-focus search input
+            document.getElementById('mainSearchInput').focus();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+/* Pagination Component Styles */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1.5rem 0;
+  gap: 0.5rem;
+}
+
+.pagination-pages {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pagination-btn,
+.pagination-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pagination-btn {
+  font-weight: 500;
+}
+
+.pagination-page {
+  font-weight: 500;
+}
+
+.pagination-btn:hover,
+.pagination-page:hover {
+  background-color: var(--hover-bg);
+  border-color: var(--border-hover);
+}
+
+.pagination-page.active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: var(--surface);
+}
+
+.pagination-ellipsis {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+/* Pagination sizes */
+.pagination-sm .pagination-btn,
+.pagination-sm .pagination-page {
+  min-width: 30px;
+  height: 30px;
+  font-size: 0.8rem;
+}
+
+.pagination-lg .pagination-btn,
+.pagination-lg .pagination-page {
+  min-width: 44px;
+  height: 44px;
+  font-size: 1rem;
+}
+
+/* Pagination variants */
+.pagination-rounded .pagination-btn,
+.pagination-rounded .pagination-page {
+  border-radius: 999px;
+}
+
+.pagination-simple .pagination-btn,
+.pagination-simple .pagination-page {
+  border: none;
+  background-color: transparent;
+}
+
+.pagination-simple .pagination-page.active {
+  background-color: var(--primary);
+  color: white;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .pagination {
+    flex-wrap: wrap;
+  }
+  
+  .pagination-btn,
+  .pagination-page {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 0.5rem;
+  }
+}

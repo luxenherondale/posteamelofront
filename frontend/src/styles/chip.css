@@ -1,0 +1,173 @@
+/* Chip Component Styles */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+  font-size: 0.875rem;
+  line-height: 1;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+/* Chip variants */
+.chip-filled {
+  background-color: var(--surface-alt);
+  color: var(--text);
+}
+
+.chip-outlined {
+  background-color: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.chip-soft {
+  background-color: rgba(var(--primary-rgb), 0.1);
+  color: var(--primary);
+}
+
+/* Chip colors */
+.chip-primary.chip-filled {
+  background-color: var(--primary);
+  color: white;
+}
+
+.chip-primary.chip-outlined {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.chip-primary.chip-soft {
+  background-color: rgba(var(--primary-rgb), 0.1);
+  color: var(--primary);
+}
+
+.chip-success.chip-filled {
+  background-color: var(--success);
+  color: white;
+}
+
+.chip-success.chip-outlined {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.chip-success.chip-soft {
+  background-color: rgba(var(--success-rgb), 0.1);
+  color: var(--success);
+}
+
+.chip-warning.chip-filled {
+  background-color: var(--warning);
+  color: white;
+}
+
+.chip-warning.chip-outlined {
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+.chip-warning.chip-soft {
+  background-color: rgba(var(--warning-rgb), 0.1);
+  color: var(--warning);
+}
+
+.chip-error.chip-filled {
+  background-color: var(--error);
+  color: white;
+}
+
+.chip-error.chip-outlined {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.chip-error.chip-soft {
+  background-color: rgba(var(--error-rgb), 0.1);
+  color: var(--error);
+}
+
+/* Chip sizes */
+.chip-sm {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 0.75rem;
+  border-radius: 12px;
+}
+
+.chip-md {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 0.875rem;
+  border-radius: 16px;
+}
+
+.chip-lg {
+  height: 40px;
+  padding: 0 16px;
+  font-size: 1rem;
+  border-radius: 20px;
+}
+
+/* Chip elements */
+.chip-avatar {
+  display: flex;
+  margin-right: 8px;
+  margin-left: -4px;
+}
+
+.chip-icon {
+  display: flex;
+  margin-right: 8px;
+  margin-left: -4px;
+  font-size: 1rem;
+}
+
+.chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 4px;
+  margin-right: -4px;
+  width: 18px;
+  height: 18px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  color: inherit;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.chip-delete:hover {
+  opacity: 1;
+}
+
+/* Clickable chip */
+.chip-clickable {
+  cursor: pointer;
+}
+
+.chip-clickable:hover {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.chip-clickable:active {
+  box-shadow: none;
+}
+
+/* Disabled chip */
+.chip-disabled {
+  opacity: 0.6;
+  cursor: default;
+  pointer-events: none;
+}

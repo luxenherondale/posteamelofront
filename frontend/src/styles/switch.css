@@ -1,0 +1,145 @@
+/* Switch Component Styles */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.switch-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch-toggle {
+  position: relative;
+  display: inline-block;
+  background-color: var(--border);
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
+}
+
+.switch-handle {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  background-color: white;
+  border-radius: 50%;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Switch sizes */
+.switch-sm .switch-toggle {
+  width: 32px;
+  height: 18px;
+}
+
+.switch-sm .switch-handle {
+  width: 14px;
+  height: 14px;
+}
+
+.switch-md .switch-toggle {
+  width: 44px;
+  height: 24px;
+}
+
+.switch-md .switch-handle {
+  width: 20px;
+  height: 20px;
+}
+
+.switch-lg .switch-toggle {
+  width: 56px;
+  height: 30px;
+}
+
+.switch-lg .switch-handle {
+  width: 26px;
+  height: 26px;
+}
+
+/* Switch label */
+.switch-label {
+  margin-left: 8px;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Switch checked state */
+.switch-input:checked + .switch-toggle {
+  background-color: var(--primary);
+}
+
+.switch-sm .switch-input:checked + .switch-toggle .switch-handle {
+  transform: translateX(14px);
+}
+
+.switch-md .switch-input:checked + .switch-toggle .switch-handle {
+  transform: translateX(20px);
+}
+
+.switch-lg .switch-input:checked + .switch-toggle .switch-handle {
+  transform: translateX(26px);
+}
+
+/* Switch focus state */
+.switch-input:focus + .switch-toggle {
+  box-shadow: 0 0 0 2px rgba(var(--primary-rgb), 0.3);
+}
+
+/* Switch disabled state */
+.switch-disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Switch color variants */
+.switch-success .switch-input:checked + .switch-toggle {
+  background-color: var(--success);
+}
+
+.switch-danger .switch-input:checked + .switch-toggle {
+  background-color: var(--error);
+}
+
+.switch-warning .switch-input:checked + .switch-toggle {
+  background-color: var(--warning);
+}
+
+/* Switch with icons */
+.switch-with-icons .switch-toggle::before,
+.switch-with-icons .switch-toggle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  color: white;
+}
+
+.switch-with-icons .switch-toggle::before {
+  content: '✓';
+  right: 5px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.switch-with-icons .switch-toggle::after {
+  content: '✕';
+  left: 5px;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.switch-with-icons .switch-input:checked + .switch-toggle::before {
+  opacity: 1;
+}
+
+.switch-with-icons .switch-input:checked + .switch-toggle::after {
+  opacity: 0;
+}

@@ -1,0 +1,211 @@
+/* Progress Component Styles */
+
+/* Progress Bar */
+.progress {
+  width: 100%;
+  background-color: #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* Progress Bar sizes */
+.progress-sm {
+  height: 4px;
+}
+
+.progress-md {
+  height: 8px;
+}
+
+.progress-lg {
+  height: 16px;
+}
+
+/* Progress Bar */
+.progress-bar {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.3s ease;
+}
+
+/* Progress Bar variants */
+.progress-bar-default {
+  background-color: var(--primary);
+}
+
+.progress-bar-success {
+  background-color: var(--success);
+}
+
+.progress-bar-warning {
+  background-color: var(--warning);
+}
+
+.progress-bar-danger {
+  background-color: #f44336;
+}
+
+/* Progress Bar striped */
+.progress-bar-striped {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.15) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.15) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 1rem 1rem;
+}
+
+/* Progress Bar animated */
+.progress-bar-animated {
+  animation: progress-bar-stripes 1s linear infinite;
+}
+
+@keyframes progress-bar-stripes {
+  from {
+    background-position: 1rem 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* Progress label */
+.progress-label {
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Steps */
+.steps {
+  display: flex;
+  width: 100%;
+}
+
+/* Horizontal steps */
+.steps-horizontal {
+  flex-direction: row;
+}
+
+/* Vertical steps */
+.steps-vertical {
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Step */
+.step {
+  position: relative;
+  display: flex;
+  flex: 1;
+}
+
+.steps-horizontal .step {
+  flex-direction: column;
+  align-items: center;
+}
+
+.steps-vertical .step {
+  flex-direction: row;
+}
+
+/* Step indicator */
+.step-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #e0e0e0;
+  color: var(--text-dim);
+  font-weight: 500;
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+.step-current .step-indicator {
+  background-color: var(--primary);
+  color: white;
+}
+
+.step-completed .step-indicator {
+  background-color: var(--success);
+  color: white;
+}
+
+/* Step content */
+.step-content {
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.steps-vertical .step-content {
+  margin-top: 0;
+  margin-left: 1rem;
+  text-align: left;
+}
+
+.step-title {
+  font-weight: 500;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.step-description {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.step-pending .step-title {
+  color: var(--text-dim);
+}
+
+.step-current .step-title {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.step-completed .step-title {
+  color: var(--success);
+}
+
+/* Step connector */
+.step-connector {
+  position: absolute;
+  background-color: #e0e0e0;
+  transition: background-color 0.3s ease;
+}
+
+.steps-horizontal .step-connector {
+  top: 16px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+}
+
+.steps-vertical .step-connector {
+  top: 32px;
+  left: 16px;
+  width: 2px;
+  height: 100%;
+}
+
+.step-completed .step-connector {
+  background-color: var(--success);
+}
+
+/* Step check icon */
+.step-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
